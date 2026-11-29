@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: MusicBrainz Picard v2.3.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 14:48-0600\n"
-"PO-Revision-Date: 2026-08-13 15:34+0000\n"
+"PO-Revision-Date: 2026-11-29 20:14+0000\n"
 "Last-Translator: Bob Swift <bswift@rsds.ca>\n"
 "Language-Team: French <https://translations.metabrainz.org/projects/picard-"
 "docs/functionsfunc_performer/fr/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 "Generated-By: Babel 2.9.1\n"
 
 #: ../../functions/func_performer.rst:6
@@ -26,9 +26,8 @@ msgid "$performer"
 msgstr "$performer"
 
 #: ../../functions/func_performer.rst:8
-#, fuzzy
 msgid "Usage: **$performer([pattern[,join]])**"
-msgstr "Utilisation : **$performer(motif[,séparateur])**"
+msgstr "Utilisation : **$performer(modèle[,rejoindre])**"
 
 #: ../../functions/func_performer.rst:9
 msgid "Category: multi-value"
@@ -43,7 +42,6 @@ msgid "**Description:**"
 msgstr "**Description :**"
 
 #: ../../functions/func_performer.rst:14
-#, fuzzy
 msgid ""
 "Returns the performers where the performance type matches ``pattern`` joined "
 "by ``join`` (or a comma followed by a space \", \" if not passed). If "
@@ -52,7 +50,7 @@ msgid ""
 "anywhere in the tag."
 msgstr ""
 "Retourne les interprètes dont le type de performance correspond au "
-"``modèle``, séparés par le ``séparateur`` (ou une virgule suivie d'un espace "
+"``modèle``, séparés par le ``rejoindre`` (ou une virgule suivie d'un espace "
 "\",\" s'il n'est pas passé). Si ``modèle`` est vide, alors tous les "
 "interprètes seront retournés. Notez que par défaut, le ``modèle`` à "
 "rechercher est sensible à la casse et peut apparaître n'importe où dans la "

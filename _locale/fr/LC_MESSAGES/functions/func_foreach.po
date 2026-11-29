@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: MusicBrainz Picard v2.3.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 14:48-0600\n"
-"PO-Revision-Date: 2026-08-13 15:34+0000\n"
+"PO-Revision-Date: 2026-11-29 20:14+0000\n"
 "Last-Translator: Bob Swift <bswift@rsds.ca>\n"
 "Language-Team: French <https://translations.metabrainz.org/projects/picard-"
 "docs/functionsfunc_foreach/fr/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 "Generated-By: Babel 2.8.0\n"
 
 #: ../../functions/func_foreach.rst:6
@@ -26,9 +26,8 @@ msgid "$foreach"
 msgstr "$foreach"
 
 #: ../../functions/func_foreach.rst:8
-#, fuzzy
 msgid "Usage: **$foreach(multi,code[,separator])**"
-msgstr "Utilisation : **$foreach(nom,code,séparateur=\"; \")**"
+msgstr "Utilisation : **$foreach(multi,code[,séparateur])**"
 
 #: ../../functions/func_foreach.rst:9
 msgid "Category: loop"
@@ -43,7 +42,6 @@ msgid "**Description:**"
 msgstr "**Description :**"
 
 #: ../../functions/func_foreach.rst:14
-#, fuzzy
 msgid ""
 "Iterates over each element found in the multi-value variable ``multi``, "
 "executing ``code`` during each iteration. Before each iteration, the element "
@@ -52,22 +50,21 @@ msgid ""
 "value to be accessed within the code script."
 msgstr ""
 "Itère sur chaque élément trouvé dans la variable à valeurs multiples "
-"``nom``, exécutant ``code`` à chaque itération. Avant chaque itération, la "
+"``multi``, exécutant ``code`` à chaque itération. Avant chaque itération, la "
 "valeur de l'élément est d'abord stockée dans la variable ``_loop_value`` et "
 "le décompte est stocké dans la variable ``_loop_count``. Cela permet "
 "d'accéder à l'élément ou à la valeur de comptage dans le script de code."
 
 #: ../../functions/func_foreach.rst:16
-#, fuzzy
 msgid ""
 "A literal value representing a multi-value can be substituted for ``multi``, "
 "using the ``separator`` (or a semicolon followed by a space \"; \" if not "
 "passed) to coerce the value into a proper multi-valued variable."
 msgstr ""
 "Une valeur littérale représentant une valeur multiple peut être remplacée "
-"par ``nom``, en utilisant le ``séparateur`` (ou un point-virgule suivi d'un "
-"espace \"; \" s'il n'est pas passé) pour contraindre la valeur à une valeur "
-"multiple appropriée variable."
+"par ``multi``, en utilisant le ``séparateur`` (ou un point-virgule suivi "
+"d'un espace « ; » s'il n'est pas passé) pour contraindre la valeur à une "
+"valeur multiple appropriée variable."
 
 #: ../../functions/func_foreach.rst:19
 msgid "**Example:**"
