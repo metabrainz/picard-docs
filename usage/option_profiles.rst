@@ -10,6 +10,8 @@ How Option Profiles Work
 
 A profile is defined by a set of options it manages. For example, one profile may include settings for file naming such as the target directory and which file naming script to use, while another profile may include different settings for the same options or different options entirely (or some of each). Profiles are stacked and processed in the order specified by the user, from top to bottom with the lowest level being the system's "user settings" profile. Each user-defined profile can be enabled or disabled independently from the other user-defined profiles. The system's "user settings" profile is always enabled and includes all options.
 
+As of Picard version 3.0, option settings from enabled plugins can also be managed by profiles, provided the plugin supports this by properly configuring the option. These options are listed in a sub-group under the "Plugins" group, with the sub-group name being the plugin name to which the options belong.
+
 When an option value is retrieved as part of Picard's processing, it comes from the first enabled profile in the stack that manages that option. Initially, the profile stack contains only the system's "user settings" profile, which holds the default settings for the user.
 
 Example of Using Profiles
