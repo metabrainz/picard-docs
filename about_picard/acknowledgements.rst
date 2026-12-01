@@ -26,6 +26,7 @@ Contributors include (in alphabetic surname order):
 - Jun Kim
 - knguyen1
 - Sambhav Kothari
+- Kripu-star
 - Soham Kukreti
 - Laurent Monin
 - Maurits Meulenbelt

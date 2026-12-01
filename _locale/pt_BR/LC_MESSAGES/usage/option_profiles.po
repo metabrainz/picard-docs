@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MusicBrainz Picard v2.7.0b1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 13:54-0600\n"
+"POT-Creation-Date: 2026-12-01 11:05-0600\n"
 "PO-Revision-Date: 2026-07-30 19:16+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.metabrainz.org/"
@@ -229,7 +229,7 @@ msgid ""
 "and it will be saved to the \"user settings\" profile which is the user's "
 "normal settings, contains all options, is at the bottom of the profile "
 "stack, and is always enabled. The \"user settings\" profile cannot be "
-"modified is not shown in the profile management page."
+"modified and is not shown in the profile management page."
 msgstr ""
 
 #: ../../usage/option_profiles.rst:155
@@ -335,4 +335,59 @@ msgid ""
 "Removing an option from a profile means that profile no longer supplies a "
 "value for it, so a lower enabled profile or the \"user settings\" profile "
 "can supply the value instead."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:245
+msgid "Profile Warning Message"
+msgstr ""
+
+#: ../../usage/option_profiles.rst:247
+msgid ""
+"When an enabled profile manages one or more of the options on an options "
+"page, a warning message is shown at the bottom of the page to tell you which "
+"profiles are involved. The message is not shown if none of the enabled "
+"profiles manage any of the options on the page. Clicking the help button "
+"(question mark in a circle) at the right of the message will open this "
+"documentation page in your browser."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:249
+msgid ""
+"The message lists the profile names in the order they appear in the profile "
+"stack. If there are more than three, only the first three are shown, "
+"followed by an ellipsis. There are two versions of the message:"
+msgstr ""
+
+#: ../../usage/option_profiles.rst:251
+msgid ""
+"\"*The highlighted settings on this page are overridden by ...*\" is shown "
+"when a profile stores a value that is different from the value in your "
+"\"user settings\". These options have a strong highlight."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:253
+msgid "Profile warning message \"Overridden\"."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:260
+msgid ""
+"\"*The highlighted settings on this page are tracked by ...*\" is shown when "
+"the profile manages the option but its value is the same as your \"user "
+"settings\", or it does not yet have a value. These options have a lighter "
+"highlight."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:262
+msgid "Profile warning message \"Tracked\"."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:269
+msgid ""
+"If any profile overrides an option on the page, only the profiles that "
+"override options are named in the message. You can hover your cursor over a "
+"highlighted option to see which profile controls that option."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:271
+msgid "Profile information on mouse hover over highlighted setting."
 msgstr ""
