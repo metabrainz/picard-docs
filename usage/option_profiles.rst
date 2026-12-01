@@ -149,7 +149,7 @@ Remember, all highlighted options will be saved to the first enabled profile in 
 
 .. warning::
 
-   It is important to understand that when you click the :guilabel:`Make It So!` button **all** of the option settings on **all** pages will be saved. If an option is managed by one or more profiles that are currently enabled, the option will be highlighted and it will be saved to the **first** enabled profile in the profile stack that manages the option. If there are no enabled profiles that manage the option, the option will not be highlighted and it will be saved to the "user settings" profile which is the user's normal settings, contains all options, is at the bottom of the profile stack, and is always enabled. The "user settings" profile cannot be modified is not shown in the profile management page.
+   It is important to understand that when you click the :guilabel:`Make It So!` button **all** of the option settings on **all** pages will be saved. If an option is managed by one or more profiles that are currently enabled, the option will be highlighted and it will be saved to the **first** enabled profile in the profile stack that manages the option. If there are no enabled profiles that manage the option, the option will not be highlighted and it will be saved to the "user settings" profile which is the user's normal settings, contains all options, is at the bottom of the profile stack, and is always enabled. The "user settings" profile cannot be modified and is not shown in the profile management page.
 
 Attached Profiles
 -----------------
@@ -240,3 +240,37 @@ Hovering over an option highlights it and changes the marker beside each profile
 When more than one profile is enabled, you can select one or more profiles in the "Profiles" pane, and the checkbox changes will apply to all of the selected profiles. At least one profile must remain selected. When only one profile is enabled, it is used automatically. Selecting a different profile or combination of profiles recalculates the displayed checkbox states.
 
 Checking an option adds it to the selected profiles with no value set, so it does not by itself change the effective setting. Unchecking it removes it from the selected profiles. These changes update the working profile configuration used by the Options dialog, and the option fields and highlighting on the other pages are refreshed. They are saved when you click the :guilabel:`Make It So!` button; closing this dialog with :guilabel:`Close` does not save them. Once saved, the normal profile rules apply: the value used for an option comes from the first enabled profile in the stack that has a value for it, otherwise from the "user settings" profile. Removing an option from a profile means that profile no longer supplies a value for it, so a lower enabled profile or the "user settings" profile can supply the value instead.
+
+Profile Warning Message
+-----------------------
+
+When an enabled profile manages one or more of the options on an options page, a warning message is shown at the bottom of the page to tell you which profiles are involved. The message is not shown if none of the enabled profiles manage any of the options on the page. Clicking the help button (question mark in a circle) at the right of the message will open this documentation page in your browser.
+
+The message lists the profile names in the order they appear in the profile stack. If there are more than three, only the first three are shown, followed by an ellipsis. There are two versions of the message:
+
+- "*The highlighted settings on this page are overridden by ...*" is shown when a profile stores a value that is different from the value in your "user settings". These options have a strong highlight.
+
+.. image:: images/options-profile-message-overridden.png
+   :align: center
+   :width: 75%
+   :alt: Profile warning message "Overridden".
+
+|
+
+- "*The highlighted settings on this page are tracked by ...*" is shown when the profile manages the option but its value is the same as your "user settings", or it does not yet have a value. These options have a lighter highlight.
+
+.. image:: images/options-profile-message-tracked.png
+   :align: center
+   :width: 75%
+   :alt: Profile warning message "Tracked".
+
+|
+
+If any profile overrides an option on the page, only the profiles that override options are named in the message. You can hover your cursor over a highlighted option to see which profile controls that option.
+
+.. image:: images/options-profile-mouse-over.png
+   :align: center
+   :width: 75%
+   :alt: Profile information on mouse hover over highlighted setting.
+
+|
