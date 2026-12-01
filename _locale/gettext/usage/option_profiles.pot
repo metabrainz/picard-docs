@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MusicBrainz Picard v3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 13:26-0600\n"
+"POT-Creation-Date: 2026-11-30 13:54-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,14 +120,54 @@ msgstr ""
 msgid "Remember, all highlighted options will be saved to the first enabled profile in the profile stack that controls that option. All other options will be saved to the \"user settings\" profile which is the user's normal settings, and includes all options. You can confirm which profile a highlighted option will update by hovering your cursor over the option."
 msgstr ""
 
-#: ../../usage/option_profiles.rst:150
-msgid "From the pages which contain options that can be included on a profile, you will also be able to see which profiles, if any, manage any of the options on the page. This is done by clicking the :guilabel:`Attached Profiles` button."
-msgstr ""
-
-#: ../../usage/option_profiles.rst:165
-msgid "This lists the attached profiles in the order in which they appear in the profile stack, and whether or not the profile is enabled. If the page does not contain any options that could be managed by a profile, the :guilabel:`Attached Profiles` button will be disabled."
-msgstr ""
-
-#: ../../usage/option_profiles.rst:169
+#: ../../usage/option_profiles.rst:152
 msgid "It is important to understand that when you click the :guilabel:`Make It So!` button **all** of the option settings on **all** pages will be saved. If an option is managed by one or more profiles that are currently enabled, the option will be highlighted and it will be saved to the **first** enabled profile in the profile stack that manages the option. If there are no enabled profiles that manage the option, the option will not be highlighted and it will be saved to the \"user settings\" profile which is the user's normal settings, contains all options, is at the bottom of the profile stack, and is always enabled. The \"user settings\" profile cannot be modified is not shown in the profile management page."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:155
+msgid "Attached Profiles"
+msgstr ""
+
+#: ../../usage/option_profiles.rst:157
+msgid "From pages which contain options that can be included in a profile, you can see which profiles currently include those options by clicking the :guilabel:`Attached Profiles` button. The button is available only when the current page has options that can be managed by profiles and at least one profile is enabled. The dialog title identifies the options section, and the dialog contains a \"Profiles\" pane on the left and an \"Options in this section\" pane on the right."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:174
+msgid "**This dialog only lists the currently enabled profiles.** There may be other profiles that control options settings on the page, but they will **not** be displayed. In addition, some of the profiles listed may not control any of the options settings on the page."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:176
+msgid "The \"Profiles\" pane lists all enabled profiles in profile stack order, including profiles that do not include any of the options on the current page. Disabled profiles and the system's \"user settings\" profile are not shown, and options included only in those profiles do not affect the markers or checkboxes in this dialog. Profiles cannot be enabled, disabled or reordered in this dialog; use the Option Profiles page to reorder profiles and either that page or the :menuselection:`\"Options --> Enable/disable profiles\"` menu item to enable or disable them."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:191
+msgid "Hovering over a profile will display basic instructions for using this dialog."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:193
+msgid "The \"Options in this section\" pane lists all options on the current page that can be managed by profiles, whether or not they are currently included in any profile. Options on other pages and options that cannot be managed by profiles are not shown. Each option has a checkbox whose state applies to the profile or profiles selected in the \"Profiles\" pane:"
+msgstr ""
+
+#: ../../usage/option_profiles.rst:195
+msgid "Checked: the option is included in all selected profiles. Clicking the checkbox removes it from all selected profiles."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:196
+msgid "Partially checked: the option is included in some, but not all, of the selected profiles. It is also partially checked when none of the selected profiles include it but another enabled profile does. The tooltip identifies the profiles that include the option. Clicking the checkbox adds the option to the selected profiles; it does not remove it from any of them."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:197
+msgid "Unchecked: no enabled profile includes the option. Clicking the checkbox adds it to the selected profiles."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:199
+msgid "Hovering over an option highlights it and changes the marker beside each profile to a filled star (★) if the profile includes that option, or a hollow star (☆) if it does not. The markers indicate only whether the option is included in the profile; they do not show the option's value or whether the profile overrides the value."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:240
+msgid "When more than one profile is enabled, you can select one or more profiles in the \"Profiles\" pane, and the checkbox changes will apply to all of the selected profiles. At least one profile must remain selected. When only one profile is enabled, it is used automatically. Selecting a different profile or combination of profiles recalculates the displayed checkbox states."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:242
+msgid "Checking an option adds it to the selected profiles with no value set, so it does not by itself change the effective setting. Unchecking it removes it from the selected profiles. These changes update the working profile configuration used by the Options dialog, and the option fields and highlighting on the other pages are refreshed. They are saved when you click the :guilabel:`Make It So!` button; closing this dialog with :guilabel:`Close` does not save them. Once saved, the normal profile rules apply: the value used for an option comes from the first enabled profile in the stack that has a value for it, otherwise from the \"user settings\" profile. Removing an option from a profile means that profile no longer supplies a value for it, so a lower enabled profile or the \"user settings\" profile can supply the value instead."
 msgstr ""
