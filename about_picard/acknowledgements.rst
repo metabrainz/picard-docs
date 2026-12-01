@@ -33,29 +33,29 @@ Contributors include:
    *  -  Jun Kim
       -  knguyen1
       -  Sambhav Kothari
-   *  -  Soham Kukreti
+   *  -  Kripu-star
+      -  Soham Kukreti
       -  Maurits Meulenbelt
-      -  Laurent Monin
-   *  -  Sorathiya Nabhag
+   *  -  Laurent Monin
+      -  Sorathiya Nabhag
       -  Akash Nagaraj
-      -  Jonatan Nyberg
-   *  -  Kelvin Olabanji
+   *  -  Jonatan Nyberg
+      -  Kelvin Olabanji
       -  Frederik "Freso" S. Olesen
-      -  Shubham Patel
-   *  -  Guntbert Reiter
+   *  -  Shubham Patel
+      -  Guntbert Reiter
       -  Theodore Fabian Rudy
-      -  scientists360
-   *  -  Suryansh Shakya
+   *  -  scientists360
+      -  Suryansh Shakya
       -  skelly37
-      -  Sophist
-   *  -  Odd Stråbø
+   *  -  Sophist
+      -  Odd Stråbø
       -  Bob Swift
-      -  Akshat Tiwari
-   *  -  Deepak Tiwari
+   *  -  Akshat Tiwari
+      -  Deepak Tiwari
       -  Philipp Wolfer
-      -  yvanzo
-   *  -  Shadab Zafar
-      -
+   *  -  yvanzo
+      -  Shadab Zafar
       -
 
 
