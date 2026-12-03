@@ -26,6 +26,7 @@ MusicBrainz Picard
    usage/command_processing
    usage/sessions
    usage/custom_columns
+   usage/builtin_columns
    extending/extending
    troubleshooting/pdf_troubleshooting
    faq/faq
