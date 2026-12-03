@@ -92,8 +92,6 @@ File Items
      - The extension of the file.
    * - File Creation Time
      - The file creation time as reported by the file system.
-   * - Fingerprint status
-     - An icon showing whether an AcoustID fingerprint has been calculated for the file and, if so, whether it has already been submitted. Hover over the icon for details. The header of this column shows a fingerprint icon instead of the column name.
 
 Image Items
 -----------
@@ -120,6 +118,8 @@ Miscellaneous
      - Description
    * - Title
      - The title of the album, track or file, together with its status icon.
+   * - Fingerprint status
+     - An icon showing whether an AcoustID fingerprint has been calculated for the file and, if so, whether it has already been submitted. Hover over the icon for details. The header of this column shows a fingerprint icon instead of the column name.
    * - Match
      - An icon showing how many of the tracks on the album have files matched to them. Shown only in the Album pane.
    * - Modified
