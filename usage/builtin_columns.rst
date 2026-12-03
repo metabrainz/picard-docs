@@ -116,8 +116,6 @@ Miscellaneous
 
    * - Column
      - Description
-   * - Title
-     - The title of the album, track or file, together with its status icon.
    * - Fingerprint status
      - An icon showing whether an AcoustID fingerprint has been calculated for the file and, if so, whether it has already been submitted. Hover over the icon for details. The header of this column shows a fingerprint icon instead of the column name.
    * - Match
