@@ -124,3 +124,8 @@ li img {
 .highlight-taggerscript .cm {
     color: rgb(128, 128, 128); /* noop */
 }
+
+/* Allow table cells to wrap text instead of overflowing */
+.wy-table-responsive table td, .wy-table-responsive table th {
+    white-space: normal;
+}
