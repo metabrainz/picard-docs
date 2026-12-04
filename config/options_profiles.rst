@@ -20,9 +20,11 @@ Initially, the list of profiles will be empty. To create a new profile click on 
 
 The options that the profile is to manage are selected from the list in the right-hand pane. Options can be selected either by group or individually. The groups can be expanded to see the individual options belonging to that group.
 
+As of Picard version 3.0, option settings from enabled plugins can also be managed by profiles, provided the plugin supports this by properly configuring the option. These options are listed in a sub-group under the "Plugins" group, with the sub-group name being the plugin name to which the options belong.
+
 The profile stack order can be rearranged either by selecting a profile and using the up and down arrow buttons below the list, or by dragging the profile to a new position in the stack. Profiles are enabled when the box beside the profile's name is checked.
 
-Changes made to a profile's options settings, enabled status, or position in the profile stack will be reflected in the option settings displayed on the other pages. Options that are controlled by an enabled profile will be shown as highlighted. Hovering your cursor over the highlighted option will identify which profile currently controls the setting. Settings are always displayed based on the first enabled profile in the profile stack, which corresponds to the setting that will be used during processing.
+Changes made to a profile's options settings, enabled status, or position in the profile stack will be reflected in the option settings displayed on the other pages. Options that are controlled by an enabled profile will be shown as highlighted. Hovering your cursor over the highlighted option will identify which profile currently controls the setting. Settings are always displayed based on the first enabled profile in the profile stack which corresponds to the setting that will be used during processing.
 
 .. warning::
 
