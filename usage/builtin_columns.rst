@@ -3,17 +3,35 @@
 Built-in Columns
 ================
 
-Picard's Cluster pane and Album pane can show a number of built-in columns with information about your files, albums and tracks. This page lists those columns. If you need to show something that is not listed here, you can create your own :doc:`custom columns <custom_columns>`.
+Picard's Cluster pane and Album pane can show a number of built-in columns with information about your files, albums and tracks. The columns available for each of the panes are listed below. If you need to show something that is not listed here, you can create your own :doc:`custom columns <custom_columns>`.
 
 
 Showing and Hiding Columns
 --------------------------
 
-To show or hide a column, right-click any column header in the Cluster pane or Album pane and check or uncheck the column name. The columns are grouped in the menu in the same way as on this page.
+To show or hide a column, right-click any column header in the Cluster pane or Album pane and check or uncheck the column name. The columns are grouped in the menu by the type of item they display.
+
+.. only:: not latex
+
+   .. image:: images/builtin_columns.png
+      :align: center
+
+   |
+
+.. only:: latex
+
+   .. image:: images/builtin_columns.png
+      :width: 75%
+      :align: center
+
 
 By default, the Title, Length and Artist columns are shown in both panes, and the Match column is also shown in the Album pane. The Title column is always shown.
 
 A column can be empty if there is no information available for an item.
+
+..  note::
+
+   The columns available in the Cluster pane and Album pane are not the same. Some columns are only available in one of the panes. The tables below list the columns available in one or both panes.
 
 Album Items
 -----------
