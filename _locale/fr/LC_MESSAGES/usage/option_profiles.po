@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MusicBrainz Picard v2.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 11:05-0600\n"
+"POT-Creation-Date: 2026-12-06 10:15-0600\n"
 "PO-Revision-Date: 2026-12-01 18:55+0000\n"
 "Last-Translator: Bob Swift <bswift@rsds.ca>\n"
 "Language-Team: French <https://translations.metabrainz.org/projects/picard-"
@@ -64,6 +64,15 @@ msgstr ""
 
 #: ../../usage/option_profiles.rst:13
 msgid ""
+"As of Picard version 3.0, option settings from enabled plugins can also be "
+"managed by profiles, provided the plugin supports this by properly "
+"configuring the option. These options are listed in a sub-group under the "
+"\"Plugins\" group, with the sub-group name being the plugin name to which "
+"the options belong."
+msgstr ""
+
+#: ../../usage/option_profiles.rst:15
+msgid ""
 "When an option value is retrieved as part of Picard's processing, it comes "
 "from the first enabled profile in the stack that manages that option. "
 "Initially, the profile stack contains only the system's \"user settings\" "
@@ -75,11 +84,11 @@ msgstr ""
 "\"paramètres utilisateur\" du système, qui contient les paramètres par "
 "défaut de l'utilisateur."
 
-#: ../../usage/option_profiles.rst:16
+#: ../../usage/option_profiles.rst:18
 msgid "Example of Using Profiles"
 msgstr "Exemple d'utilisation des profils"
 
-#: ../../usage/option_profiles.rst:18
+#: ../../usage/option_profiles.rst:20
 msgid ""
 "For this example, the user would like to define a set of options with "
 "alternate values, in this case a target directory where audio files are "
@@ -89,7 +98,7 @@ msgstr ""
 "des valeurs alternatives, dans ce cas un répertoire cible où les fichiers "
 "audio sont sauvegardés (option ``move_files_to``)."
 
-#: ../../usage/option_profiles.rst:20
+#: ../../usage/option_profiles.rst:22
 msgid ""
 "The user creates a new profile (named \"TargetMyDir\"), adds the option "
 "``move_files_to`` to it, and enables this profile. The stack is now:"
@@ -97,7 +106,7 @@ msgstr ""
 "L'utilisateur crée un nouveau profil (nommé « TargetMyDir »), lui ajoute "
 "l'option ``move_files_to``, et active ce profil. La pile est maintenant :"
 
-#: ../../usage/option_profiles.rst:28
+#: ../../usage/option_profiles.rst:30
 msgid ""
 "They change the value of ``move_files_to`` (to \"target_my_dir\") for this "
 "new profile."
@@ -105,7 +114,7 @@ msgstr ""
 "Ils changent la valeur de ``move_files_to`` (en \"target_my_dir\") pour ce "
 "nouveau profil."
 
-#: ../../usage/option_profiles.rst:30
+#: ../../usage/option_profiles.rst:32
 msgid ""
 "Since the profile \"TargetMyDir\" is enabled, the value for "
 "``move_files_to`` is retrieved from this profile. The \"user settings\" "
@@ -115,7 +124,7 @@ msgstr ""
 "est récupérée à partir de ce profil. Les \"paramètres utilisateur\" ont "
 "toujours l'ancienne valeur de ``move_files_to``."
 
-#: ../../usage/option_profiles.rst:32
+#: ../../usage/option_profiles.rst:34
 msgid ""
 "Now the user wants to work on another set of music files, wanting to disable "
 "``windows_compatibility`` for this set and save them to the "
@@ -125,7 +134,7 @@ msgstr ""
 "musicaux, il veut désactiver la ``windows_compatibility`` pour cet ensemble "
 "et les sauvegarder dans le répertoire « pas_pour_windows »."
 
-#: ../../usage/option_profiles.rst:34
+#: ../../usage/option_profiles.rst:36
 msgid ""
 "They create a new profile (named \"ByeByeWin\"), add options "
 "``move_files_to`` and ``windows_compatibility``, and enable it. Now the "
@@ -135,7 +144,7 @@ msgstr ""
 "``move_files_to`` et ``windows_compatibility``, et l'activent. Maintenant la "
 "pile ressemble à ça :"
 
-#: ../../usage/option_profiles.rst:42
+#: ../../usage/option_profiles.rst:44
 msgid ""
 "They change the values of ``move_files_to`` (to \"not_for_windows\") and "
 "``windows_compatibility`` (to false) for this new profile. Now when they "
@@ -148,7 +157,7 @@ msgstr ""
 "répertoire \"ByeByeWin\" ``move_files_to``, avec ``windows_compatibility`` = "
 "false."
 
-#: ../../usage/option_profiles.rst:44
+#: ../../usage/option_profiles.rst:46
 msgid ""
 "Now the user wants to save files to the \"TargetMyDir\" target directory "
 "again, with their usual options. To do this they simply disable the "
@@ -160,7 +169,7 @@ msgstr ""
 "faire, il suffit de désactiver le profil \"ByeByeWin\" (qui peut être "
 "réactivé ultérieurement si nécessaire). La pile ressemble à cela :"
 
-#: ../../usage/option_profiles.rst:52
+#: ../../usage/option_profiles.rst:54
 msgid ""
 "Finally, to return to their usual output directory the user only has to "
 "disable the \"TargetMyDir\" profile so the stack is:"
@@ -168,11 +177,11 @@ msgstr ""
 "Enfin, pour revenir à son répertoire de sortie habituel, l'utilisateur n'a "
 "qu'à désactiver le profil \"TargetMyDir\" pour que la pile soit :"
 
-#: ../../usage/option_profiles.rst:62
+#: ../../usage/option_profiles.rst:64
 msgid "Managing Option Profiles"
 msgstr "Gestion des profils d'options"
 
-#: ../../usage/option_profiles.rst:64
+#: ../../usage/option_profiles.rst:66
 msgid ""
 "All option profile management is done within the Option Profiles page "
 "available from the :menuselection:`\"Options --> Options...\"` item on the "
@@ -186,7 +195,7 @@ msgstr ""
 "ajouter, copier, modifier, supprimer, activer et désactiver des profils, "
 "ainsi que définir l'ordre de la pile de profils."
 
-#: ../../usage/option_profiles.rst:66
+#: ../../usage/option_profiles.rst:68
 msgid ""
 "Initially, the list of profiles will be empty. To create a new profile click "
 "on the :guilabel:`New` button. This will create a profile with no options "
@@ -207,7 +216,7 @@ msgstr ""
 "peuvent être développés pour voir les options individuelles appartenant à ce "
 "groupe."
 
-#: ../../usage/option_profiles.rst:81
+#: ../../usage/option_profiles.rst:83
 msgid ""
 "You can see the value currently assigned to a profile's option setting by "
 "hovering your cursor over the setting in the list. The value will be "
@@ -217,7 +226,7 @@ msgstr ""
 "profil en plaçant votre curseur sur le paramètre dans la liste. La valeur "
 "s'affiche sous forme d'infobulle pour le paramètre."
 
-#: ../../usage/option_profiles.rst:96
+#: ../../usage/option_profiles.rst:98
 msgid ""
 "The profile stack order can be rearranged either by selecting a profile and "
 "using the up and down arrow buttons below the list, or by dragging the "
@@ -230,7 +239,7 @@ msgstr ""
 "profils sont activés lorsque la case située à côté du nom du profil est "
 "cochée."
 
-#: ../../usage/option_profiles.rst:98
+#: ../../usage/option_profiles.rst:100
 msgid ""
 "Changes made to a profile's options settings, enabled status, or position in "
 "the profile stack will be reflected in the option settings displayed on the "
@@ -249,7 +258,7 @@ msgstr ""
 "affichés en fonction du premier profil activé dans la pile de profils, qui "
 "correspond au paramètre qui sera utilisé pendant le traitement."
 
-#: ../../usage/option_profiles.rst:100
+#: ../../usage/option_profiles.rst:102
 msgid ""
 "You can also quickly enable or disable a profile (but not change the order "
 "of the profile stack), using the :menuselection:`\"Options --> Enable/"
@@ -260,7 +269,7 @@ msgstr ""
 "menuselection:`\"Options --> Activer/désactiver les profils\"` dans la barre "
 "de menu de l'écran principal de Picard."
 
-#: ../../usage/option_profiles.rst:102
+#: ../../usage/option_profiles.rst:104
 msgid ""
 "When you click the :guilabel:`Make It So!` button, in addition to saving "
 "your updated profile configuration all highlighted options will be saved to "
@@ -275,11 +284,11 @@ msgstr ""
 "seront enregistrées dans les \"paramètres utilisateur\" comme auparavant. "
 "Ceci est décrit plus en détail dans la section suivante."
 
-#: ../../usage/option_profiles.rst:105
+#: ../../usage/option_profiles.rst:107
 msgid "Saving Profile Option Settings"
 msgstr "Sauvegarde des paramètres des options du profil"
 
-#: ../../usage/option_profiles.rst:107
+#: ../../usage/option_profiles.rst:109
 msgid ""
 "To save a value to a profile option setting, simply ensure that the target "
 "profile is the first enabled profile in the profile stack, make the desired "
@@ -292,7 +301,7 @@ msgstr ""
 "être mises en surbrillance), puis de cliquer sur le bouton :guilabel:`Faites-"
 "le donc!`."
 
-#: ../../usage/option_profiles.rst:135
+#: ../../usage/option_profiles.rst:137
 msgid ""
 "Remember, all highlighted options will be saved to the first enabled profile "
 "in the profile stack that controls that option. All other options will be "
@@ -308,7 +317,7 @@ msgstr ""
 "profil une option en surbrillance mettra à jour en passant votre curseur sur "
 "l'option."
 
-#: ../../usage/option_profiles.rst:152
+#: ../../usage/option_profiles.rst:154
 msgid ""
 "It is important to understand that when you click the :guilabel:`Make It So!"
 "` button **all** of the option settings on **all** pages will be saved. If "
@@ -333,11 +342,11 @@ msgstr ""
 "toujours activé. Le profil \"paramètres utilisateur\" ne peut pas être "
 "modifié et n'apparaît pas dans la page de gestion des profils."
 
-#: ../../usage/option_profiles.rst:155
+#: ../../usage/option_profiles.rst:157
 msgid "Attached Profiles"
 msgstr "Profils associés"
 
-#: ../../usage/option_profiles.rst:157
+#: ../../usage/option_profiles.rst:159
 msgid ""
 "From pages which contain options that can be included in a profile, you can "
 "see which profiles currently include those options by clicking the :guilabel:"
@@ -355,7 +364,7 @@ msgstr ""
 "dialogue identifie la section des options, et celle-ci comporte un volet « "
 "Profils » à gauche et un volet « Options de cette section » à droite."
 
-#: ../../usage/option_profiles.rst:174
+#: ../../usage/option_profiles.rst:176
 msgid ""
 "**This dialog only lists the currently enabled profiles.** There may be "
 "other profiles that control options settings on the page, but they will "
@@ -367,7 +376,7 @@ msgstr ""
 "page, mais ceux-ci **ne s'afficheront pas**. De plus, certains des profils "
 "répertoriés peuvent ne contrôler aucun des paramètres de la page."
 
-#: ../../usage/option_profiles.rst:176
+#: ../../usage/option_profiles.rst:178
 msgid ""
 "The \"Profiles\" pane lists all enabled profiles in profile stack order, "
 "including profiles that do not include any of the options on the current "
@@ -389,7 +398,7 @@ msgstr ""
 "l’élément de menu :menuselection:`« Options --> Activer/désactiver les "
 "profils »` pour les activer ou les désactiver."
 
-#: ../../usage/option_profiles.rst:191
+#: ../../usage/option_profiles.rst:193
 msgid ""
 "Hovering over a profile will display basic instructions for using this "
 "dialog."
@@ -397,7 +406,7 @@ msgstr ""
 "En passant la souris sur un profil, vous verrez s'afficher des instructions "
 "de base sur l'utilisation de cette boîte de dialogue."
 
-#: ../../usage/option_profiles.rst:193
+#: ../../usage/option_profiles.rst:195
 msgid ""
 "The \"Options in this section\" pane lists all options on the current page "
 "that can be managed by profiles, whether or not they are currently included "
@@ -412,7 +421,7 @@ msgstr ""
 "option est associée à une case à cocher dont l'état s'applique au ou aux "
 "profils sélectionnés dans le volet « Profils » :"
 
-#: ../../usage/option_profiles.rst:195
+#: ../../usage/option_profiles.rst:197
 msgid ""
 "Checked: the option is included in all selected profiles. Clicking the "
 "checkbox removes it from all selected profiles."
@@ -421,7 +430,7 @@ msgstr ""
 "décochant cette case, l'option est supprimée de tous les profils "
 "sélectionnés."
 
-#: ../../usage/option_profiles.rst:196
+#: ../../usage/option_profiles.rst:198
 msgid ""
 "Partially checked: the option is included in some, but not all, of the "
 "selected profiles. It is also partially checked when none of the selected "
@@ -436,7 +445,7 @@ msgstr ""
 "sur la case à cocher ajoute l'option aux profils sélectionnés ; cela ne la "
 "supprime d'aucun d'entre eux."
 
-#: ../../usage/option_profiles.rst:197
+#: ../../usage/option_profiles.rst:199
 msgid ""
 "Unchecked: no enabled profile includes the option. Clicking the checkbox "
 "adds it to the selected profiles."
@@ -444,7 +453,7 @@ msgstr ""
 "Non cochée : aucun profil activé ne comprend cette option. Cochez la case "
 "pour l'ajouter aux profils sélectionnés."
 
-#: ../../usage/option_profiles.rst:199
+#: ../../usage/option_profiles.rst:201
 msgid ""
 "Hovering over an option highlights it and changes the marker beside each "
 "profile to a filled star (★) if the profile includes that option, or a "
@@ -459,7 +468,7 @@ msgstr ""
 "incluse dans le profil ; ils ne précisent pas la valeur de l'option ni si le "
 "profil remplace cette valeur."
 
-#: ../../usage/option_profiles.rst:240
+#: ../../usage/option_profiles.rst:242
 msgid ""
 "When more than one profile is enabled, you can select one or more profiles "
 "in the \"Profiles\" pane, and the checkbox changes will apply to all of the "
@@ -475,7 +484,7 @@ msgstr ""
 "d'une combinaison de profils entraîne le recalcul de l'état des cases à "
 "cocher affichées."
 
-#: ../../usage/option_profiles.rst:242
+#: ../../usage/option_profiles.rst:244
 msgid ""
 "Checking an option adds it to the selected profiles with no value set, so it "
 "does not by itself change the effective setting. Unchecking it removes it "
@@ -505,11 +514,11 @@ msgstr ""
 "celle-ci ; un profil activé situé plus bas dans la pile ou le profil « "
 "Paramètres utilisateur » peut alors fournir la valeur à la place."
 
-#: ../../usage/option_profiles.rst:245
+#: ../../usage/option_profiles.rst:247
 msgid "Profile Warning Message"
 msgstr "Message d'avertissement du profil"
 
-#: ../../usage/option_profiles.rst:247
+#: ../../usage/option_profiles.rst:249
 msgid ""
 "When an enabled profile manages one or more of the options on an options "
 "page, a warning message is shown at the bottom of the page to tell you which "
@@ -525,7 +534,7 @@ msgstr ""
 "d'aide (point d'interrogation dans un cercle) situé à droite du message, "
 "vous ouvrirez cette page de documentation dans votre navigateur."
 
-#: ../../usage/option_profiles.rst:249
+#: ../../usage/option_profiles.rst:251
 msgid ""
 "The message lists the profile names in the order they appear in the profile "
 "stack. If there are more than three, only the first three are shown, "
@@ -536,7 +545,7 @@ msgstr ""
 "sont affichés, suivis de points de suspension. Il existe deux versions de ce "
 "message :"
 
-#: ../../usage/option_profiles.rst:251
+#: ../../usage/option_profiles.rst:253
 msgid ""
 "\"*The highlighted settings on this page are overridden by ...*\" is shown "
 "when a profile stores a value that is different from the value in your "
@@ -547,11 +556,11 @@ msgstr ""
 "figurant dans vos « paramètres utilisateur ». Ces options sont clairement "
 "mises en évidence."
 
-#: ../../usage/option_profiles.rst:253
+#: ../../usage/option_profiles.rst:255
 msgid "Profile warning message \"Overridden\"."
 msgstr "Message d'avertissement du profil « Remplacé »."
 
-#: ../../usage/option_profiles.rst:260
+#: ../../usage/option_profiles.rst:262
 msgid ""
 "\"*The highlighted settings on this page are tracked by ...*\" is shown when "
 "the profile manages the option but its value is the same as your \"user "
@@ -564,11 +573,11 @@ msgstr ""
 "encore de valeur. Ces options sont mises en évidence dans une teinte plus "
 "claire."
 
-#: ../../usage/option_profiles.rst:262
+#: ../../usage/option_profiles.rst:264
 msgid "Profile warning message \"Tracked\"."
 msgstr "Message d'avertissement du profil « Suivi »."
 
-#: ../../usage/option_profiles.rst:269
+#: ../../usage/option_profiles.rst:271
 msgid ""
 "If any profile overrides an option on the page, only the profiles that "
 "override options are named in the message. You can hover your cursor over a "
@@ -579,7 +588,7 @@ msgstr ""
 "le curseur sur une option mise en évidence pour voir quel profil contrôle "
 "cette option."
 
-#: ../../usage/option_profiles.rst:271
+#: ../../usage/option_profiles.rst:273
 msgid "Profile information on mouse hover over highlighted setting."
 msgstr ""
 "Informations de profil affichées lorsque l'on passe la souris sur le "

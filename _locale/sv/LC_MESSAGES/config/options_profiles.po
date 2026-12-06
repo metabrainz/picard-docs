@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MusicBrainz Picard v3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 12:48-0600\n"
+"POT-Creation-Date: 2026-12-06 10:15-0600\n"
 "PO-Revision-Date: 2026-07-30 19:30+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Swedish <https://translations.metabrainz.org/projects/picard-"
@@ -47,24 +47,33 @@ msgstr ""
 
 #: ../../config/options_profiles.rst:23
 msgid ""
+"As of Picard version 3.0, option settings from enabled plugins can also be "
+"managed by profiles, provided the plugin supports this by properly "
+"configuring the option. These options are listed in a sub-group under the "
+"\"Plugins\" group, with the sub-group name being the plugin name to which "
+"the options belong."
+msgstr ""
+
+#: ../../config/options_profiles.rst:25
+msgid ""
 "The profile stack order can be rearranged either by selecting a profile and "
 "using the up and down arrow buttons below the list, or by dragging the "
 "profile to a new position in the stack. Profiles are enabled when the box "
 "beside the profile's name is checked."
 msgstr ""
 
-#: ../../config/options_profiles.rst:25
+#: ../../config/options_profiles.rst:27
 msgid ""
 "Changes made to a profile's options settings, enabled status, or position in "
 "the profile stack will be reflected in the option settings displayed on the "
 "other pages. Options that are controlled by an enabled profile will be shown "
 "as highlighted. Hovering your cursor over the highlighted option will "
 "identify which profile currently controls the setting. Settings are always "
-"displayed based on the first enabled profile in the profile stack, which "
+"displayed based on the first enabled profile in the profile stack which "
 "corresponds to the setting that will be used during processing."
 msgstr ""
 
-#: ../../config/options_profiles.rst:29
+#: ../../config/options_profiles.rst:31
 msgid ""
 "It is important to understand that when you click the :guilabel:`Make It So!"
 "` button **all** of the option settings on **all** pages will be saved. If "
@@ -78,65 +87,65 @@ msgid ""
 "modified and is not shown in the profile management page."
 msgstr ""
 
-#: ../../config/options_profiles.rst:33
+#: ../../config/options_profiles.rst:35
 msgid ""
 ":index:`Backing Up and Sharing Profiles <profiles; backing up and sharing>`"
 msgstr ""
 
-#: ../../config/options_profiles.rst:35
+#: ../../config/options_profiles.rst:37
 msgid ""
 "You have the ability to export option profiles for backup purposes or to "
 "share with others, and import option profiles previously exported."
 msgstr ""
 
-#: ../../config/options_profiles.rst:39
+#: ../../config/options_profiles.rst:41
 msgid ":index:`Exporting a profile definition <profiles; exporting>`"
 msgstr ""
 
-#: ../../config/options_profiles.rst:41
+#: ../../config/options_profiles.rst:43
 msgid ""
 "When you click the :guilabel:`Export` button, the currently selected "
 "(highlighted) profile can be output to a file. The export contains the "
 "following information:"
 msgstr ""
 
-#: ../../config/options_profiles.rst:43
+#: ../../config/options_profiles.rst:45
 msgid "title of the profile"
 msgstr ""
 
-#: ../../config/options_profiles.rst:44
+#: ../../config/options_profiles.rst:46
 msgid "unique identifier assigned to the profile"
 msgstr ""
 
-#: ../../config/options_profiles.rst:45
+#: ../../config/options_profiles.rst:47
 msgid "version of the profile export format used"
 msgstr ""
 
-#: ../../config/options_profiles.rst:46
+#: ../../config/options_profiles.rst:48
 msgid "version of Picard that created the profile export"
 msgstr ""
 
-#: ../../config/options_profiles.rst:47
+#: ../../config/options_profiles.rst:49
 msgid "date that the profile was exported"
 msgstr ""
 
-#: ../../config/options_profiles.rst:48
+#: ../../config/options_profiles.rst:50
 msgid "list of which settings are controlled by the profile"
 msgstr ""
 
-#: ../../config/options_profiles.rst:49
+#: ../../config/options_profiles.rst:51
 msgid "values of the settings controlled by the profile"
 msgstr ""
 
-#: ../../config/options_profiles.rst:51
+#: ../../config/options_profiles.rst:53
 msgid "You will first be asked to select the mode for the export."
 msgstr ""
 
-#: ../../config/options_profiles.rst:65
+#: ../../config/options_profiles.rst:67
 msgid "The choices for the export mode are:"
 msgstr ""
 
-#: ../../config/options_profiles.rst:67
+#: ../../config/options_profiles.rst:69
 msgid ""
 "**Share**: All sensitive data such as account identification, passwords and "
 "directory paths will be excluded from the export. This option is the "
@@ -144,14 +153,14 @@ msgid ""
 "share with others."
 msgstr ""
 
-#: ../../config/options_profiles.rst:68
+#: ../../config/options_profiles.rst:70
 msgid ""
 "**Backup**: Nothing will be excluded from the export. This should **only** "
 "be selected for personal backup copies of your profiles that are not shared "
 "with others."
 msgstr ""
 
-#: ../../config/options_profiles.rst:70
+#: ../../config/options_profiles.rst:72
 msgid ""
 "Once you have confirmed your choice of export mode, a file browser dialog "
 "will open to allow you to select the directory and file name of the output "
@@ -159,17 +168,17 @@ msgid ""
 "or modified with a text editor."
 msgstr ""
 
-#: ../../config/options_profiles.rst:72
+#: ../../config/options_profiles.rst:74
 msgid ""
 "You can also export a profile in \"Share\" mode to the clipboard from the "
 "context menu displayed when you right-click on the profile."
 msgstr ""
 
-#: ../../config/options_profiles.rst:84
+#: ../../config/options_profiles.rst:86
 msgid ":index:`Importing a profile definition <profiles; importing>`"
 msgstr ""
 
-#: ../../config/options_profiles.rst:86
+#: ../../config/options_profiles.rst:88
 msgid ""
 "To import a profile definition, you click the :guilabel:`Import` button. "
 "This allows you to import the profile either from a profile export file, or "
@@ -178,7 +187,7 @@ msgid ""
 "import."
 msgstr ""
 
-#: ../../config/options_profiles.rst:88
+#: ../../config/options_profiles.rst:90
 msgid ""
 "Once the import source has been selected, Picard will verify that the import "
 "is a valid profile definition. If it is valid, a new profile based on the "
@@ -186,26 +195,26 @@ msgid ""
 "profiles."
 msgstr ""
 
-#: ../../config/options_profiles.rst:92
+#: ../../config/options_profiles.rst:94
 msgid ""
 "When importing a profile definition, if there is already a profile with the "
 "same name in your list, you are prompted as to whether you want to create a "
 "new copy or overwrite the existing profile."
 msgstr ""
 
-#: ../../config/options_profiles.rst:102
+#: ../../config/options_profiles.rst:104
 msgid ""
 "If you choose to create a copy, the new profile will be added with a copy "
 "number appended to the title, such as \"ByeByeWin (2)\"."
 msgstr ""
 
-#: ../../config/options_profiles.rst:104
+#: ../../config/options_profiles.rst:106
 msgid ""
 "When you import a profile, you are also prompted as to whether you want the "
 "new profile to be enabled after import."
 msgstr ""
 
-#: ../../config/options_profiles.rst:109
+#: ../../config/options_profiles.rst:111
 msgid ""
 "Please see the :doc:`../usage/option_profiles` section for a detailed "
 "explanation of the profile system."
