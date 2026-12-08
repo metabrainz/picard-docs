@@ -37,6 +37,7 @@ RST-only Sphinx manual for MusicBrainz Picard (HTML + PDF on ReadTheDocs, gettex
 
 - NEVER hand-edit `appendices/tag_mapping.rst` or `_static/MusicBrainz_Picard_Tag_Map.{html,xlsx}` — all generated from `tag_mapping.py` via `build map`.
 - NEVER hand-edit `.po`/`.pot` files; regenerate with `build pot`. `.mo` files are gitignored build artifacts.
+- NEVER hand-edit `functions/func_*.rst` or `_locale/*/LC_MESSAGES/functions/func_*.po` — generated from Picard's documentation by `python generate_function_pages.py` (excluded from Weblate and `build pot`). Source: `_project_documentation/SCRIPT_FUNCTION_PAGES.md`.
 - Local HTML build must be warning-free — ReadTheDocs fails builds on any warning (broken refs, headers, etc.).
 - Images live in a topic-local `images/` dir as PNG with no spaces. Translations use `name.{lang}.ext` (e.g. `image.fr.jpg`) but keep referencing the English name in RST.
 - `conf.py:35` holds the documented Picard release line (currently `version = 'v3.0'`); bump it with each new documented version.
