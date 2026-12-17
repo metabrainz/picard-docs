@@ -47,6 +47,7 @@ These functions are used to manage text (e.g.: extract, replace or format) in ta
       :maxdepth: 1
 
       func_delprefix
+      func_delprefix_lang
       func_find
       func_firstalphachar
       func_firstwords
@@ -67,7 +68,9 @@ These functions are used to manage text (e.g.: extract, replace or format) in ta
       func_strip
       func_substr
       func_swapprefix
+      func_swapprefix_lang
       func_title
+      func_title_lang
       func_trim
       func_truncate
       func_upper
@@ -75,6 +78,7 @@ These functions are used to manage text (e.g.: extract, replace or format) in ta
 .. only:: epub
 
    | :doc:`func_delprefix`
+   | :doc:`func_delprefix_lang`
    | :doc:`func_find`
    | :doc:`func_firstalphachar`
    | :doc:`func_firstwords`
@@ -95,7 +99,9 @@ These functions are used to manage text (e.g.: extract, replace or format) in ta
    | :doc:`func_strip`
    | :doc:`func_substr`
    | :doc:`func_swapprefix`
+   | :doc:`func_swapprefix_lang`
    | :doc:`func_title`
+   | :doc:`func_title_lang`
    | :doc:`func_trim`
    | :doc:`func_truncate`
    | :doc:`func_upper`
