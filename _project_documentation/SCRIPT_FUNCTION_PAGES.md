@@ -64,3 +64,10 @@ Because these translations come from Picard, the pages must not be translated on
 
 - `python dev_utils.py build pot` removes the `functions/func_*.pot` files after building the templates, and so the PO files of these pages are not merged with them.
 - The `functions/func_*` components must not exist in the Weblate project. If the components are created automatically by file discovery, the discovery settings must exclude them.
+
+To keep the POT files out of the repository, `_locale/gettext/functions/func_*.pot` is ignored by git, and a pre-commit hook (`no-function-pot`) fails if one is added anyway. If Weblate discovers components with the *Component discovery* add-on, also add these lines to its *Excluded paths*, then delete any existing `functions/func_*` components by hand (an exclusion keeps existing components):
+
+```
+_locale/gettext/functions/func_.*\.pot
+_locale/[^/]+/LC_MESSAGES/functions/func_.*\.po
+```
