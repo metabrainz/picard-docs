@@ -30,7 +30,7 @@
 
 **Clear existing tags**
 
-   Checking this will remove all existing metadata and leave your files with only MusicBrainz metadata. Information you may have added through another media player such as "genre", "comments" or "ratings" will be removed.
+   Checking this will remove all existing metadata and leave your files with only MusicBrainz metadata. Information you may have added through another media player such as "genre", "comments" or "ratings" will be removed. To keep ratings, see "Preserve these tags from being cleared or overwritten with MusicBrainz data" below.
 
 .. _opt_tags_keep_embedded_images_when_clearing_tags:
 
@@ -61,6 +61,13 @@
 **Preserve these tags from being cleared or overwritten with MusicBrainz data**
 
    This is an advanced option: If you have tags which you need to preserve, enter their names here to stop Picard from overwriting them.
+
+   To preserve ratings, enter one of the following:
+
+   * ``rating`` keeps all ratings in the file.
+   * ``rating:user@example.com`` keeps only that user's rating (Vorbis and ID3 tags only).
+
+   Ratings from MusicBrainz won't replace a preserved rating.
 
 .. _opt_tags_do_not_sanitize_dates_for_these:
 
