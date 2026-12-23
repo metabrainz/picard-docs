@@ -1,6 +1,6 @@
 # Developer Utilities
 
-A set of utilities to aid developers is available as `dev_utils.py` in the root directory of the repository. It is called as `python dev_utils.py {command} [arguments]`. Brief help is available by entering `python dev_utils.py --help` for general help identifying the commands available, or `python dev_utils.py {command} --help` for help regarding the specified command. The commands currently supported are `test`, `clean`, `build`, `stage` and `info`, and these are covered in more detail below.
+A set of utilities to aid developers is available as `dev_utils.py` in the root directory of the repository. It is called as `python dev_utils.py {command} [arguments]`. Brief help is available by entering `python dev_utils.py --help` for general help identifying the commands available, or `python dev_utils.py {command} --help` for help regarding the specified command. The commands currently supported are `test`, `clean`, `build`, `stage`, `status` and `info`, and these are covered in more detail below.
 
 Some of the functions allow you to specify a specific language to which the processing should be applied. This is enabled by including `-l {language}` or `--language {language}` on the command line following the processing command, such as `python dev_utils.py test po --language fr` to check just the French language `*.po` files. If no language is specified, the language processed defaults to English (en). Use the language `-all` to repeat the processing for all supported languages.
 
@@ -49,10 +49,6 @@ The output files can be built in the various formats using the `build` command t
 - `pdf`: Builds the pdf output file for the documentation. Defaults to English unless another language is specified.
 - `all`: Builds all output files for the documentation. Defaults to English unless another language is specified.
 
-## Translation Status for a Locale (`status`)
-
-The translation PO files are reviewed for the locales specified on the command line, and the translation progress status is displayed. The status includes: the number of translation files, total number of strings to translate, number of strings with translations, and percentage complete. Multiple locales can be specified by separating them with spaces. Specifying 'all' will process all locales with available translation files.
-
 ## Stage Files for Git (`stage`)
 
 Translation POT and PO files are checked for changes and staged for Git. The actual translation keys and translation strings are combined into complete strings for comparison because different line lengths in the file can cause git to identify the file as modified even if there are no changes to the translation keys or actual translations. In addition, translation files are not staged if the only change is in the header information. Valid options to the `stage` command and the functionality they provide include:
@@ -60,6 +56,10 @@ Translation POT and PO files are checked for changes and staged for Git. The act
 - `-r` or `--rst`: Also stage any modified restructured text (RST) files.
 - `-d` or `--dry-run`: Do not actually stage the changed files, but only report the files to be staged.
 - `-f` or `--files-save`: Saves the output of the `git status` and `git diff` commands to `git_status.txt` and `git_diff.txt` respectively. This option is generally used for debugging purposes.
+
+## Translation Status for a Locale (`status`)
+
+The translation PO files are reviewed for the locales specified on the command line, and the translation progress status is displayed. The status includes: the number of translation files, total number of strings to translate, number of strings with translations, and percentage complete. Multiple locales can be specified by separating them with spaces. Specifying 'all' will process all locales with available translation files.
 
 ## General Information (`info`)
 

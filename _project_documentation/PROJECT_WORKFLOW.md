@@ -50,4 +50,4 @@ Once the translations are complete and merged into the `main` branch, the revise
 
 ## Notes
 
-Pushing / merging to the `main` or `v{major}.{minor}` branches will automatically trigger building the updated documentation files and update the documentation available of the website. This ensures that the latest approved changes are published promptly, although it also means that translations may lag behind the English base language version.
+Pushing / merging to the `main` or `v{major}.{minor}` branches will automatically trigger building the updated documentation files and update the documentation available of the website. This ensures that the latest approved changes are published promptly, although it also means that translations may lag behind the English base language version. Please see [Publishing the Documentation](PUBLISHING_DOCUMENTATION.md) for more information.
