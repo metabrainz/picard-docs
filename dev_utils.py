@@ -2574,7 +2574,7 @@ def build_acknowledgements_file() -> None:
         table += f"   {' ' if count else '*'}  -  {name}\n"
         count = (count + 1) % 3
 
-    count = 3 - count
+    count = (3 - count) % 3
     while count:
         table += "      -\n"
         count -= 1
