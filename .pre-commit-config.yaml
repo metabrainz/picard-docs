@@ -34,3 +34,8 @@ repos:
       language: system
       pass_filenames: false
       types: [ rst ]
+    - id: no-function-pot
+      name: Do not commit the POT files of the generated function pages
+      entry: The POT files of the generated function pages must not be committed or translated on Weblate (see _project_documentation/SCRIPT_FUNCTION_PAGES.md)
+      language: fail
+      files: ^_locale/gettext/functions/func_.*\.pot$
