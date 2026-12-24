@@ -67,7 +67,7 @@
    * ``rating`` keeps all ratings in the file.
    * ``rating:user@example.com`` keeps only that user's rating (Vorbis and ID3 tags only).
 
-   Ratings from MusicBrainz won't replace a preserved rating.
+   Ratings from MusicBrainz won't replace a preserved rating, even if "Clear existing tags" is disabled.
 
 .. _opt_tags_do_not_sanitize_dates_for_these:
 
