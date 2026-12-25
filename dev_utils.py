@@ -363,13 +363,8 @@ class Languages():
         Returns:
             str: Language name in English and native language.
         """
-        if language_code == 'zh_CN':
-            language_code = 'zh_Hans'
-        elif language_code == 'zh_TW':
-            language_code = 'zh_Hant'
-        parts = language_code.split('_')
         try:
-            locale = Locale(parts[0], parts[1]) if len(parts) > 1 else Locale(parts[0])
+            locale = Locale.parse(language_code)
             return f"{locale.english_name} [{locale.display_name}]"
         except UnknownLocaleError:
             return f"Unknown Language '{language_code}'"
