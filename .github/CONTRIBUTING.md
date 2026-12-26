@@ -55,7 +55,7 @@ uv sync
 
 ```bash
 # Builds the sphinx documentation and starts a server at http://127.0.0.1:8000 for previewing
-uv run sphinx-autobuild ./ ./build/
+uv run sphinx-autobuild ./ ./_build/
 ```
 
 
@@ -93,22 +93,22 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install -r requirements_dev.txt
 
-sphinx-autobuild ./ ./build/
+sphinx-autobuild ./ ./_build/
 ```
 
 ### Previewing Documentation
 
-Updates to documentation can be verified by running a local sphinx server using the command `sphinx-autobuild`.
-Before running `sphinx-autobuild`, make sure your virtual environment is active by sourcing the `activate` script first.
+Updates to documentation can be verified by running a local sphinx server using the command `sphinx-autobuild`. Before running `sphinx-autobuild`, make sure your virtual environment is active by sourcing the `activate` script first.
 ```bash
 source .venv/bin/activate
 ```
 
-`sphinx-autobuild` supports hot reloading in the browser, so any updates to `*.rst` files will be seen live as the files are saved.<br/>
-If for reason the page does not update, a hard-refresh can be performed in the browser by pressing `CTRL+SHIFT+R` (Linux/Windows) or `CMD+OPTION+R` (MacOS).
+`sphinx-autobuild` supports hot reloading in the browser, so any updates to `*.rst` files will be seen live as the files are saved. If for some reason the page does not update, a hard-refresh can be performed in the browser by pressing `CTRL+SHIFT+R` (Linux/Windows) or `CMD+OPTION+R` (MacOS).
 
 The sphinx server preview will be available at http://127.0.0.1:8000.
 
-![Sphinx Preview server](./static/sphinx-preview-server.png)
+![Sphinx Preview server](./sphinx-preview-server.png)
 
 For more in-depth instructions on how to translate, build, test and validate documentation changes, the [DEV_UTILS.md](../_project_documentation/DEV_UTILS.md) provides detailed explanations on the `dev_utils.py` script used to run file checks.
+
+**NOTE:** If you do not wish to run the `sphinx-autobuild` server, you can manually build the documentation using the `build` option in `dev_utils.py`, and check the resulting PDF or HTML files created in the `_build` directory.
