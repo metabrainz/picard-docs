@@ -51,6 +51,7 @@
       usage/option_profiles
       usage/command_processing
       usage/sessions
+      usage/builtin_columns
       usage/custom_columns
       extending/extending
       faq/faq

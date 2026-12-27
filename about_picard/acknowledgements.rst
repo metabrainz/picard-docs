@@ -1,6 +1,6 @@
 .. MusicBrainz Picard Documentation Project
 
-.. This page is automatically generated using `python dev_utils.py build contributors` which uses `contributors.txt` for the list of contributors.
+.. This page is automatically generated using ``python dev_utils.py build contributors`` which uses ``contributors.txt`` for the list of contributors.
 
 :index:`Acknowledgements <acknowledgements>`
 ============================================
@@ -47,16 +47,16 @@ Contributors include:
       -  Theodore Fabian Rudy
    *  -  scientists360
       -  Suryansh Shakya
-      -  skelly37
-   *  -  Sophist
+      -  Mrityunjay Singh
+   *  -  skelly37
+      -  Sophist
       -  Odd Stråbø
-      -  Bob Swift
-   *  -  Akshat Tiwari
+   *  -  Bob Swift
+      -  Akshat Tiwari
       -  Deepak Tiwari
-      -  Philipp Wolfer
-   *  -  yvanzo
+   *  -  Philipp Wolfer
+      -  yvanzo
       -  Shadab Zafar
-      -
 
 
 .. note::

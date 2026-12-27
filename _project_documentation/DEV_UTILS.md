@@ -29,9 +29,8 @@ Files are checked for consistency and integrity by using the `test` command. The
 The utility can clean (reset) the build directories to force a clean build using the `clean` command. The type of files removed is specified as an argument to the command. Valid arguments and the functionality they provide are:
 
 - `mo`: Remove all compiled translation MO files.
-- `html`: Resets the html build directory.
-- `pdf`: Resets the pdf build directory.
-- `all`: Remove all compiled translation MO files and resets all build targets.
+- `build`, `html`, `pdf`: Resets the build directory.
+- `all`: Remove all compiled translation MO files and resets the build directory.
 
 ## Build Output Files (`build`)
 
@@ -41,7 +40,7 @@ The output files can be built in the various formats using the `build` command t
 
 - `map`: Build the tag map html and spreadsheet files from the master `tag_mapping.py` file. This will also update the `appendices/tag_mapping.rst` file so that the latest information is used for the document output builds.
 - `contributors`: Build the `about_picard/acknowledgements.rst` file by processing the names in the `contributors.txt` file, sorting them, inserting them into the `about_picard/acknowledgements_template.txt` template, and saving the resulting `rst` file.
-- `pot`: Build the translation template POT files. This will update the translation template files based on the current restructured text (RST) files, and updates all of the language translation (PO) files with any changes to the source strings. This should be done when changes to the documentation are merged so that the translation files on Weblate are updated accordingly.
+- `pot`: Build the translation template POT files. This will update the translation template files based on the current restructured text (RST) files, and updates all of the language translation (PO) files with any changes to the source strings. This should be done when changes to the documentation are merged so that the translation files on Weblate are updated accordingly. The scripting function pages (`functions/func_*.rst`) are the exception: their translations are generated from Picard's own translations by `generate_function_pages.py` (see [Scripting Function Pages](SCRIPT_FUNCTION_PAGES.md)), so their POT files are removed after the build and their PO files are not updated.
 - `po`: Updates all of the language translation (PO) files with any changes to the source strings based on the current translation template (POT) files. This is performed automatically when the POT files are rebuilt.
 
 ### Documentation Output Files

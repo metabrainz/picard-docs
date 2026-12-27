@@ -10,6 +10,8 @@ How Option Profiles Work
 
 A profile is defined by a set of options it manages. For example, one profile may include settings for file naming such as the target directory and which file naming script to use, while another profile may include different settings for the same options or different options entirely (or some of each). Profiles are stacked and processed in the order specified by the user, from top to bottom with the lowest level being the system's "user settings" profile. Each user-defined profile can be enabled or disabled independently from the other user-defined profiles. The system's "user settings" profile is always enabled and includes all options.
 
+As of Picard version 3.0, option settings from enabled plugins can also be managed by profiles, provided the plugin supports this by properly configuring the option. These options are listed in a sub-group under the "Plugins" group, with the sub-group name being the plugin name to which the options belong.
+
 When an option value is retrieved as part of Picard's processing, it comes from the first enabled profile in the stack that manages that option. Initially, the profile stack contains only the system's "user settings" profile, which holds the default settings for the user.
 
 Example of Using Profiles
@@ -147,7 +149,14 @@ Remember, all highlighted options will be saved to the first enabled profile in 
       :align: center
       :width: 75%
 
-From the pages which contain options that can be included on a profile, you will also be able to see which profiles, if any, manage any of the options on the page. This is done by clicking the :guilabel:`Attached Profiles` button.
+.. warning::
+
+   It is important to understand that when you click the :guilabel:`Make It So!` button **all** of the option settings on **all** pages will be saved. If an option is managed by one or more profiles that are currently enabled, the option will be highlighted and it will be saved to the **first** enabled profile in the profile stack that manages the option. If there are no enabled profiles that manage the option, the option will not be highlighted and it will be saved to the "user settings" profile which is the user's normal settings, contains all options, is at the bottom of the profile stack, and is always enabled. The "user settings" profile cannot be modified and is not shown in the profile management page.
+
+Attached Profiles
+-----------------
+
+From pages which contain options that can be included in a profile, you can see which profiles currently include those options by clicking the :guilabel:`Attached Profiles` button. The button is available only when the current page has options that can be managed by profiles and at least one profile is enabled. The dialog title identifies the options section, and the dialog contains a "Profiles" pane on the left and an "Options in this section" pane on the right.
 
 .. only:: not latex
 
@@ -162,8 +171,108 @@ From the pages which contain options that can be included on a profile, you will
       :align: center
       :width: 75%
 
-This lists the attached profiles in the order in which they appear in the profile stack, and whether or not the profile is enabled. If the page does not contain any options that could be managed by a profile, the :guilabel:`Attached Profiles` button will be disabled.
+.. note::
 
-.. warning::
+   **This dialog only lists the currently enabled profiles.** There may be other profiles that control options settings on the page, but they will **not** be displayed. In addition, some of the profiles listed may not control any of the options settings on the page.
 
-   It is important to understand that when you click the :guilabel:`Make It So!` button **all** of the option settings on **all** pages will be saved. If an option is managed by one or more profiles that are currently enabled, the option will be highlighted and it will be saved to the **first** enabled profile in the profile stack that manages the option. If there are no enabled profiles that manage the option, the option will not be highlighted and it will be saved to the "user settings" profile which is the user's normal settings, contains all options, is at the bottom of the profile stack, and is always enabled. The "user settings" profile cannot be modified is not shown in the profile management page.
+The "Profiles" pane lists all enabled profiles in profile stack order, including profiles that do not include any of the options on the current page. Disabled profiles and the system's "user settings" profile are not shown, and options included only in those profiles do not affect the markers or checkboxes in this dialog. Profiles cannot be enabled, disabled or reordered in this dialog; use the Option Profiles page to reorder profiles and either that page or the :menuselection:`"Options --> Enable/disable profiles"` menu item to enable or disable them.
+
+.. only:: not latex
+
+   .. image:: images/options-attached-profiles-hover-left.png
+      :align: center
+
+   |
+
+.. only:: latex
+
+   .. image:: images/options-attached-profiles-hover-left.png
+      :align: center
+      :width: 75%
+
+Hovering over a profile will display basic instructions for using this dialog.
+
+The "Options in this section" pane lists all options on the current page that can be managed by profiles, whether or not they are currently included in any profile. Options on other pages and options that cannot be managed by profiles are not shown. Each option has a checkbox whose state applies to the profile or profiles selected in the "Profiles" pane:
+
+- Checked: the option is included in all selected profiles. Clicking the checkbox removes it from all selected profiles.
+- Partially checked: the option is included in some, but not all, of the selected profiles. It is also partially checked when none of the selected profiles include it but another enabled profile does. The tooltip identifies the profiles that include the option. Clicking the checkbox adds the option to the selected profiles; it does not remove it from any of them.
+- Unchecked: no enabled profile includes the option. Clicking the checkbox adds it to the selected profiles.
+
+Hovering over an option highlights it and changes the marker beside each profile to a filled star (★) if the profile includes that option, or a hollow star (☆) if it does not. The markers indicate only whether the option is included in the profile; they do not show the option's value or whether the profile overrides the value.
+
+.. only:: not latex
+
+   .. image:: images/options-attached-profiles-hover-right-in.png
+      :align: center
+
+   |
+
+.. only:: latex
+
+   .. image:: images/options-attached-profiles-hover-right-in.png
+      :align: center
+      :width: 75%
+
+.. only:: not latex
+
+   .. image:: images/options-attached-profiles-hover-right-not-in.png
+      :align: center
+
+   |
+
+.. only:: latex
+
+   .. image:: images/options-attached-profiles-hover-right-not-in.png
+      :align: center
+      :width: 75%
+
+.. only:: not latex
+
+   .. image:: images/options-attached-profiles-hover-right-in-none.png
+      :align: center
+
+   |
+
+.. only:: latex
+
+   .. image:: images/options-attached-profiles-hover-right-in-none.png
+      :align: center
+      :width: 75%
+
+When more than one profile is enabled, you can select one or more profiles in the "Profiles" pane, and the checkbox changes will apply to all of the selected profiles. At least one profile must remain selected. When only one profile is enabled, it is used automatically. Selecting a different profile or combination of profiles recalculates the displayed checkbox states.
+
+Checking an option adds it to the selected profiles with no value set, so it does not by itself change the effective setting. Unchecking it removes it from the selected profiles. These changes update the working profile configuration used by the Options dialog, and the option fields and highlighting on the other pages are refreshed. They are saved when you click the :guilabel:`Make It So!` button; closing this dialog with :guilabel:`Close` does not save them. Once saved, the normal profile rules apply: the value used for an option comes from the first enabled profile in the stack that has a value for it, otherwise from the "user settings" profile. Removing an option from a profile means that profile no longer supplies a value for it, so a lower enabled profile or the "user settings" profile can supply the value instead.
+
+Profile Warning Message
+-----------------------
+
+When an enabled profile manages one or more of the options on an options page, a warning message is shown at the bottom of the page to tell you which profiles are involved. The message is not shown if none of the enabled profiles manage any of the options on the page. Clicking the help button (question mark in a circle) at the right of the message will open this documentation page in your browser.
+
+The message lists the profile names in the order they appear in the profile stack. If there are more than three, only the first three are shown, followed by an ellipsis. There are two versions of the message:
+
+- "*The highlighted settings on this page are overridden by ...*" is shown when a profile stores a value that is different from the value in your "user settings". These options have a strong highlight.
+
+.. image:: images/options-profile-message-overridden.png
+   :align: center
+   :width: 75%
+   :alt: Profile warning message "Overridden".
+
+|
+
+- "*The highlighted settings on this page are tracked by ...*" is shown when the profile manages the option but its value is the same as your "user settings", or it does not yet have a value. These options have a lighter highlight.
+
+.. image:: images/options-profile-message-tracked.png
+   :align: center
+   :width: 75%
+   :alt: Profile warning message "Tracked".
+
+|
+
+If any profile overrides an option on the page, only the profiles that override options are named in the message. You can hover your cursor over a highlighted option to see which profile controls that option.
+
+.. image:: images/options-profile-mouse-over.png
+   :align: center
+   :width: 75%
+   :alt: Profile information on mouse hover over highlighted setting.
+
+|
