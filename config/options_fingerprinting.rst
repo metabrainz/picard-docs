@@ -36,6 +36,14 @@ MusicBrainz currently supports only `AcoustID <https://musicbrainz.org/doc/Acous
 
    When checked, the AcoustID fingerprint information from scanned files will be saved to the ``acoustid_fingerprint`` tag. Note that this option is disabled by default because the fingerprint can always be calculated again from the audio file, and it can add a rather long data tag to the file. The option to save this information has been added as of Picard v2.7 to accommodate use cases such as a workflow where the user adds this tag directly after ripping to avoid having to redo the calculation in the future.
 
+.. _opt_fingerprinting_allowed_acoustid_duration_difference:
+
+**Allowed AcoustID duration difference (seconds)**
+
+   When you scan files to look them up with AcoustID, this setting specifies the maximum difference, in seconds, allowed between your file's duration and the matching AcoustID fingerprint's duration. The allowable range is 1-30 seconds, and the default value is 7 seconds.
+
+   Increasing this value can help find matches when your files have slightly different lengths (for example, due to extra silence or encoding differences), though larger values increase the risk of returning wrong matches such as a different version or edit of a track. Decreasing it makes matching stricter, which can reduce false matches but may cause valid matches to be missed. This setting only affects lookups performed using audio fingerprints.
+
 .. _opt_fingerprinting_maximum_threads_to_use_for_calculator:
 
 **Maximum threads to use for calculator**
