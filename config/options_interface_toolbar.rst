@@ -37,4 +37,6 @@ This allows you to add, remove or rearrange the items displayed in the Action To
    * Scan
    * Submit AcoustIDs
 
+   The toolbar can also include actions that plugins add to the :menuselection:`Plugin Tools` menu (*since Picard 3.1*). A plugin action without its own icon shows a generic plugin icon on the toolbar. Hovering over the button shows the name of the action.
+
    In addition, separators can be added to allow grouping of items.
