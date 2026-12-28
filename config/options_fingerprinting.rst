@@ -40,7 +40,9 @@ MusicBrainz currently supports only `AcoustID <https://musicbrainz.org/doc/Acous
 
 **Allowed AcoustID duration difference (seconds)**
 
-   This allows you to specify the maximum difference, in seconds, between a file's duration and the AcoustID fingerprint duration for AcoustID lookup matches. The allowable range is 1-30 seconds, and the default value is 7 seconds. Larger values may return wrong matches. When left at the default value, Picard omits the ``maxdurationdiff`` parameter from AcoustID fingerprint lookup requests; ``recordingid`` lookups are unaffected.
+   When you scan files to look them up with AcoustID, this setting specifies the maximum difference, in seconds, allowed between your file's duration and the matching AcoustID fingerprint's duration. The allowable range is 1-30 seconds, and the default value is 7 seconds.
+
+   Increasing this value can help find matches when your files have slightly different lengths (for example, due to extra silence or encoding differences), though larger values increase the risk of returning wrong matches such as a different version or edit of a track. Decreasing it makes matching stricter, which can reduce false matches but may cause valid matches to be missed. This setting only affects lookups performed using audio fingerprints.
 
 .. _opt_fingerprinting_maximum_threads_to_use_for_calculator:
 
