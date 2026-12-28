@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MusicBrainz Picard v2.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 12:16-0700\n"
+"POT-Creation-Date: 2026-12-28 13:04-0600\n"
 "PO-Revision-Date: 2026-07-30 19:10+0000\n"
 "Last-Translator: Philipp Wolfer <ph.wolfer@gmail.com>\n"
 "Language-Team: German <https://translations.metabrainz.org/projects/picard-"
@@ -41,32 +41,32 @@ msgid ""
 "sk/>`_) but has previously supported TRM and MusicID PUID."
 msgstr ""
 
-#: ../../config/options_fingerprinting.rst:21
+#: ../../config/options_fingerprinting.rst:23
 msgid "**Audio Fingerprinting**"
 msgstr "**Audio-Fingerabdrücke**"
 
-#: ../../config/options_fingerprinting.rst:23
+#: ../../config/options_fingerprinting.rst:25
 msgid ""
 "This allows you to select whether or not to enable acoustic fingerprinting "
 "within Picard. If acoustic fingerprinting is disabled then all remaining "
 "options in this tab will be locked and ignored."
 msgstr ""
 
-#: ../../config/options_fingerprinting.rst:25
+#: ../../config/options_fingerprinting.rst:29
 msgid "**Ignore existing AcoustID fingerprints**"
 msgstr "**Bestehende AcoustID-Fingerabdrücke ignorieren**"
 
-#: ../../config/options_fingerprinting.rst:27
+#: ../../config/options_fingerprinting.rst:31
 msgid ""
 "When checked, any existing AcoustID fingerprint information will not be "
 "used, and the files will be rescanned."
 msgstr ""
 
-#: ../../config/options_fingerprinting.rst:29
+#: ../../config/options_fingerprinting.rst:35
 msgid "**Save AcoustID fingerprints to file tags**"
 msgstr "**AcoustID-Fingerabdrücke in Tags speichern**"
 
-#: ../../config/options_fingerprinting.rst:31
+#: ../../config/options_fingerprinting.rst:37
 msgid ""
 "When checked, the AcoustID fingerprint information from scanned files will "
 "be saved to the ``acoustid_fingerprint`` tag. Note that this option is "
@@ -77,21 +77,44 @@ msgid ""
 "directly after ripping to avoid having to redo the calculation in the future."
 msgstr ""
 
-#: ../../config/options_fingerprinting.rst:33
+#: ../../config/options_fingerprinting.rst:41
+msgid "**Allowed AcoustID duration difference (seconds)**"
+msgstr ""
+
+#: ../../config/options_fingerprinting.rst:43
+msgid ""
+"When you scan files to look them up with AcoustID, this setting specifies "
+"the maximum difference, in seconds, allowed between your file's duration and "
+"the matching AcoustID fingerprint's duration. The allowable range is 1-30 "
+"seconds, and the default value is 7 seconds."
+msgstr ""
+
+#: ../../config/options_fingerprinting.rst:45
+msgid ""
+"Increasing this value can help find matches when your files have slightly "
+"different lengths (for example, due to extra silence or encoding "
+"differences), though larger values increase the risk of returning wrong "
+"matches such as a different version or edit of a track. Decreasing it makes "
+"matching stricter, which can reduce false matches but may cause valid "
+"matches to be missed. This setting only affects lookups performed using "
+"audio fingerprints."
+msgstr ""
+
+#: ../../config/options_fingerprinting.rst:49
 msgid "**Maximum threads to use for calculator**"
 msgstr "**Maximale Anzahl Threads für den Fingerabdruckerzeuger**"
 
-#: ../../config/options_fingerprinting.rst:35
+#: ../../config/options_fingerprinting.rst:51
 msgid ""
 "This allows you to specify the maximum number of fingerprint calculations to "
 "be run concurrently. The default value is 2."
 msgstr ""
 
-#: ../../config/options_fingerprinting.rst:37
+#: ../../config/options_fingerprinting.rst:55
 msgid "**Fingerprint calculator**"
 msgstr "**Fingerabdruckerzeuger**"
 
-#: ../../config/options_fingerprinting.rst:39
+#: ../../config/options_fingerprinting.rst:57
 msgid ""
 "This identifies the external program on your system that will be used to "
 "calculate the AcoustID fingerprints. By default, Picard uses the "
@@ -99,7 +122,7 @@ msgid ""
 "utility which is included with the Picard installation."
 msgstr ""
 
-#: ../../config/options_fingerprinting.rst:41
+#: ../../config/options_fingerprinting.rst:59
 msgid ""
 "Picard will auto-detect the path unless you have specifically overwritten it "
 "with something different than the detected path. :menuselection:`\"Options --"
@@ -109,11 +132,11 @@ msgid ""
 "the user has selected a specific path this will be used."
 msgstr ""
 
-#: ../../config/options_fingerprinting.rst:43
+#: ../../config/options_fingerprinting.rst:63
 msgid "**API key**"
 msgstr "**API-Schlüssel**"
 
-#: ../../config/options_fingerprinting.rst:45
+#: ../../config/options_fingerprinting.rst:65
 msgid ""
 "The key used to access the AcoustID API to lookup and submit AcoustID "
 "fingerprints. There is no cost to obtain an API key."
