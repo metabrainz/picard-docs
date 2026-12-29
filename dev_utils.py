@@ -32,17 +32,15 @@ import sys
 import time
 from typing import Generator
 
-# Import error disabled because these modules are not available
-# when not running in the uv development environment.
-from babel import (  # pylint: disable=import-error
+from babel import (
     Locale,
     UnknownLocaleError,
 )
-import restructuredtext_lint  # pylint: disable=import-error
-import xlsxwriter  # pylint: disable=import-error
+import restructuredtext_lint
+import xlsxwriter
 
-import conf  # pylint: disable=import-error
-from tag_mapping import (  # pylint: disable=import-error
+import conf
+from tag_mapping import (
     TAG_COLUMNS,
     TAG_MAP,
     TAG_NOTES,
@@ -964,7 +962,7 @@ def run_pylint() -> None:
     exit_code = 0
     for filename in python_files_to_check():
         print(f'pylint: {filename}', end='', flush=True)
-        command = f'pylint {filename}'
+        command = f"{sys.executable} -m pylint {filename}"
         result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = max(exit_code, result.returncode)
         text = ['[Error]']
