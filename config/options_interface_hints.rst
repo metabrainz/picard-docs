@@ -1,7 +1,7 @@
 .. MusicBrainz Picard Documentation Project
 
-:index:`Hints <pair: configuration; user interface hints>`
-===========================================================
+:index:`Hints & Warnings <pair: configuration; user interface hints>`
+======================================================================
 
 .. only:: not latex
 
@@ -52,7 +52,7 @@ This options page allows you to enable or disable the display of various usage h
 
 **Tutorial tips**
 
-   When this is enabled, Picard will show usage tips in the form of a tutorial when performing selected activities.
+   When this is enabled, Picard will show usage tips in the form of a tutorial when performing selected activities. Checking this option will enable all tutorial tips, beginning from the start of the tutorial.
 
 .. _opt_interface_show_setup_wizard:
 

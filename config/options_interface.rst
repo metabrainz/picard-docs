@@ -58,7 +58,7 @@
 
       When enabling the multiple directories option setting Picard will no longer use the system file picker for selecting directories. This may result in reduced functionality.
 
-.. _opt_interface_show_a_confirmation_dialog_when_saving:
+.. _opt_interface_adjust_horizontal_position_in_file_browser:
 
 **Adjust horizontal position in file browser automatically**
 
