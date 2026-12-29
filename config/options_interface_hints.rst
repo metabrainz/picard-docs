@@ -1,7 +1,7 @@
 .. MusicBrainz Picard Documentation Project
 
-:index:`Hints & Warnings <pair: configuration; user interface hints>`
-======================================================================
+:index:`Hints and Warnings <pair: configuration; user interface hints>`
+========================================================================
 
 .. only:: not latex
 
