@@ -32,15 +32,17 @@ import sys
 import time
 from typing import Generator
 
-from babel import (
+# Import error disabled because these modules are not available
+# when not running in the uv development environment.
+from babel import (  # pylint: disable=import-error
     Locale,
     UnknownLocaleError,
 )
-import restructuredtext_lint
-import xlsxwriter
+import restructuredtext_lint  # pylint: disable=import-error
+import xlsxwriter  # pylint: disable=import-error
 
-import conf
-from tag_mapping import (
+import conf  # pylint: disable=import-error
+from tag_mapping import (  # pylint: disable=import-error
     TAG_COLUMNS,
     TAG_MAP,
     TAG_NOTES,
@@ -2516,7 +2518,80 @@ RE_NAME_3 = re.compile(r'\s[js]r\.?$')  # Jr. and Sr. (periods optional)
 RE_NAME_4 = re.compile(r'\si*v?i*$')    # Generation (ex. II, IV, V or VI)
 
 
+def _make_sort_name(name_to_process: str) -> str:
+    """Build the sort key for a contributor name.
+
+    Args:
+        name_to_process (str): Contributor name to process.
+
+    Returns:
+        str: Sort key for the contributor name.
+    """
+    extra: list[str] = []
+
+    for regex in (RE_NAME_1, RE_NAME_2):
+        while True:
+            _match = regex.search(name_to_process)
+            if not _match:
+                break
+            extra.append(_match.group())
+            name_to_process = regex.sub('', name_to_process).strip()
+
+    while True:
+        _match = RE_NAME_3.search(name_to_process)
+        if _match:
+            extra.insert(0, _match.group().strip())
+            name_to_process = RE_NAME_3.sub('', name_to_process).strip()
+            continue
+        _match = RE_NAME_4.search(name_to_process)
+        if not _match:
+            break
+        extra.insert(0, _match.group().strip())
+        name_to_process = RE_NAME_4.sub('', name_to_process).strip()
+
+    parts = name_to_process.strip().split()
+
+    if len(parts) > 1:
+        parts[0], parts[-1] = parts[-1], parts[0]
+    elif parts and parts[0] == 'anonymous':
+        parts.insert(0, '0')
+    parts.extend(extra)
+    return ' '.join(parts)
+
+
+################################################################################
+
+def _build_contributors_table(names: list[str]) -> str:
+    """Build the three-column RST list-table for the contributors list.
+
+    Args:
+        names (list): Lines read from the contributors list.
+
+    Returns:
+        str: RST list-table containing the sorted contributors.
+    """
+    names_dict: dict[str, str] = {}
+    for name in names:
+        name = name.strip()
+        if not name or name.startswith('#'):
+            continue
+        name = name.split(' #', 1)[0].strip()
+        names_dict[_make_sort_name(name.lower())] = name
+
+    table = ".. list-table::\n   :header-rows: 0\n   :widths: 1 1 1\n\n"
+    count = 0
+    for _key, name in sorted(names_dict.items()):
+        table += f"   {' ' if count else '*'}  -  {name}\n"
+        count = (count + 1) % 3
+    table += "      -\n" * ((3 - count) % 3)
+    return table
+
+
+################################################################################
+
 def build_acknowledgements_file() -> None:
+    """Generate the acknowledgements page from the template and contributors list.
+    """
     ack_root = os.path.join('about_picard', 'acknowledgements')
     ack_template = ack_root + '_template.txt'
     ack_rst = ack_root + '.rst'
@@ -2535,69 +2610,9 @@ def build_acknowledgements_file() -> None:
         print("ERROR: There was an error reading the contributors list.")
         return
 
-    def _make_sort_name(name_to_process: str) -> str:
-        extra: list[str] = []
-
-        # Remove strings included within () or []
-        for regex in (RE_NAME_1, RE_NAME_2):
-            while True:
-                _match = regex.search(name_to_process)
-                if not _match:
-                    break
-                extra.append(_match.group())
-                name_to_process = regex.sub('', name_to_process).strip()
-
-        while True:
-            # Remove Jr. and Sr.
-            _match = RE_NAME_3.search(name_to_process)
-            if _match:
-                extra.insert(0, _match.group().strip())
-                name_to_process = RE_NAME_3.sub('', name_to_process).strip()
-                continue
-            # Remove generation
-            _match = RE_NAME_4.search(name_to_process)
-            if not _match:
-                break
-            extra.insert(0, _match.group().strip())
-            name_to_process = RE_NAME_4.sub('', name_to_process).strip()
-
-        parts = name_to_process.strip().split()
-
-        # Move last name to start of sort list
-        if len(parts) > 1:
-            temp = parts[-1]
-            parts[-1] = parts[0]
-            parts[0] = temp
-
-        # Sort 'anonymous' to the first item in the contributors list.
-        elif parts[0] == 'anonymous':
-            parts.insert(0, '0')
-        parts.extend(extra)
-        return ' '.join(parts)
-
-    names_dict: dict[str, str] = {}
-    for name in names:
-        name = name.strip()
-        if not name or name.startswith('#'):
-            continue
-        name = name.split(' #', 1)[0].strip()
-        names_dict[_make_sort_name(name.lower())] = name
-
-    table = ".. list-table::\n   :header-rows: 0\n   :widths: 1 1 1\n\n"
-
-    count = 0
-    for _key, name in sorted(names_dict.items()):
-        table += f"   {' ' if count else '*'}  -  {name}\n"
-        count = (count + 1) % 3
-
-    count = (3 - count) % 3
-    while count:
-        table += "      -\n"
-        count -= 1
-
     try:
         with open(ack_rst, 'w', encoding='utf8') as f:
-            f.write(text.replace('{contributors}', table))
+            f.write(text.replace('{contributors}', _build_contributors_table(names)))
     except OSError:
         print("ERROR: There was an error writing the acknowledgements page file.")
 
