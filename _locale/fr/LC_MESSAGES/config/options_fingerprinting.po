@@ -3,14 +3,14 @@
 # This file is distributed under the same license as the MusicBrainz Picard
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2020.
-# Bob Swift <bswift@rsds.ca>, 2021, 2023.
+# Bob Swift <bswift@rsds.ca>, 2021, 2023, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: MusicBrainz Picard v2.3.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 13:04-0600\n"
-"PO-Revision-Date: 2026-07-30 19:10+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 20:13+0000\n"
+"Last-Translator: Bob Swift <bswift@rsds.ca>\n"
 "Language-Team: French <https://translations.metabrainz.org/projects/picard-"
 "docs/configoptions_fingerprinting/fr/>\n"
 "Language: fr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.7.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 "Generated-By: Babel 2.9.1\n"
 
 #: ../../config/options_fingerprinting.rst:4
@@ -106,7 +106,7 @@ msgstr ""
 
 #: ../../config/options_fingerprinting.rst:41
 msgid "**Allowed AcoustID duration difference (seconds)**"
-msgstr ""
+msgstr "**Écart de durée autorisé pour AcoustID (en secondes)**"
 
 #: ../../config/options_fingerprinting.rst:43
 msgid ""
@@ -115,6 +115,11 @@ msgid ""
 "the matching AcoustID fingerprint's duration. The allowable range is 1-30 "
 "seconds, and the default value is 7 seconds."
 msgstr ""
+"Lorsque vous analysez des fichiers pour les rechercher à l'aide d'AcoustID, "
+"ce paramètre définit la différence maximale, en secondes, autorisée entre la "
+"durée de votre fichier et celle de l'empreinte AcoustID correspondante. La "
+"plage autorisée est comprise entre 1 et 30 secondes, et la valeur par défaut "
+"est de 7 secondes."
 
 #: ../../config/options_fingerprinting.rst:45
 msgid ""
@@ -126,6 +131,15 @@ msgid ""
 "matches to be missed. This setting only affects lookups performed using "
 "audio fingerprints."
 msgstr ""
+"Augmenter cette valeur peut aider à trouver des correspondances lorsque vos "
+"fichiers présentent des durées légèrement différentes (par exemple, en "
+"raison d'un silence supplémentaire ou de différences d'encodage) ; "
+"toutefois, des valeurs plus élevées augmentent le risque d'obtenir des "
+"correspondances erronées, telles qu'une version différente ou un montage "
+"différent d'un morceau. La diminuer rend la recherche de correspondances "
+"plus stricte, ce qui peut réduire les fausses correspondances mais peut "
+"également entraîner l'omission de correspondances valides. Ce paramètre "
+"n'affecte que les recherches effectuées à l'aide d'empreintes audio."
 
 #: ../../config/options_fingerprinting.rst:49
 msgid "**Maximum threads to use for calculator**"
