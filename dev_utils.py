@@ -437,8 +437,9 @@ def parse_command_line() -> argparse.Namespace:
         'build_targets',
         action='store',
         nargs='+',
-        choices=['map', 'pot', 'po', 'html', 'pdf', 'all'],
+        choices=['map', 'contributors', 'pot', 'po', 'html', 'pdf', 'all'],
         help="map = build tag map files; "
+             "contributors = acknowledgements page; "
              "pot = build translation template files; "
              "po = build translation files; "
              "html = build html files; "
@@ -467,10 +468,9 @@ def parse_command_line() -> argparse.Namespace:
         'clean_targets',
         action='store',
         nargs='+',
-        choices=['mo', 'html', 'pdf', 'all'],
+        choices=['mo', 'build', 'html', 'pdf', 'all'],
         help="mo = remove all compiled MO files; "
-             "html = clean html build directory; "
-             "pdf = clean pdf build directory; "
+             "build, html, pdf = clean build directory; "
              "all = clean all build targets"
     )
 
@@ -962,7 +962,7 @@ def run_pylint() -> None:
     exit_code = 0
     for filename in python_files_to_check():
         print(f'pylint: {filename}', end='', flush=True)
-        command = f'pylint {filename}'
+        command = f"{sys.executable} -m pylint {filename}"
         result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = max(exit_code, result.returncode)
         text = ['[Error]']
@@ -2354,6 +2354,9 @@ def main_process_build_targets(process_languages: list[str], args: argparse.Name
             for lang in process_languages:
                 do_build(target=target, language=lang, clean=True)
 
+        elif target == 'contributors':
+            build_acknowledgements_file()
+
         elif target == 'map':
             TagMapBuilder.build_all()
 
@@ -2389,18 +2392,16 @@ def main_process_clean_targets(args: argparse.Namespace) -> None:
         args (argparse.Namespace): Command line arguments from argparse
     """
     for target in args.clean_targets:
-        if target in SPHINX_.BUILD_TARGETS:
-            clean_dir = os.path.join(SPHINX_.BUILD_DIR, SPHINX_.BUILD_TARGETS[target]['dir'])
-            clean_directory(clean_dir, target)
+
+        if target in {'build', 'html', 'pdf'}:
+            clean_directory(SPHINX_.BUILD_DIR, 'build')
 
         elif target == 'mo':
             clean_mo()
 
         elif target == 'all':
             clean_mo()
-            for clean_target, clean_target_value in SPHINX_.BUILD_TARGETS.items():
-                clean_dir = os.path.join(SPHINX_.BUILD_DIR, clean_target_value['dir'])
-                clean_directory(clean_dir, clean_target)
+            clean_directory(SPHINX_.BUILD_DIR, 'build')
 
         else:
             print(f"\nUnknown clean target: '{target}'\n")
@@ -2505,6 +2506,113 @@ def get_process_languages(args) -> list[str]:
         exit_with_code(1)
 
     return [Languages.DEFAULT_LANGUAGE]
+
+
+################################################################################
+
+RE_NAME_1 = re.compile(r'\(.*\)')       # Text enclosed within ()
+RE_NAME_2 = re.compile(r'\[.*\]')       # Text enclosed within []
+RE_NAME_3 = re.compile(r'\s[js]r\.?$')  # Jr. and Sr. (periods optional)
+RE_NAME_4 = re.compile(r'\si*v?i*$')    # Generation (ex. II, IV, V or VI)
+
+
+def _make_sort_name(name_to_process: str) -> str:
+    """Build the sort key for a contributor name.
+
+    Args:
+        name_to_process (str): Contributor name to process.
+
+    Returns:
+        str: Sort key for the contributor name.
+    """
+    extra: list[str] = []
+
+    for regex in (RE_NAME_1, RE_NAME_2):
+        while True:
+            _match = regex.search(name_to_process)
+            if not _match:
+                break
+            extra.append(_match.group())
+            name_to_process = regex.sub('', name_to_process).strip()
+
+    while True:
+        _match = RE_NAME_3.search(name_to_process)
+        if _match:
+            extra.insert(0, _match.group().strip())
+            name_to_process = RE_NAME_3.sub('', name_to_process).strip()
+            continue
+        _match = RE_NAME_4.search(name_to_process)
+        if not _match:
+            break
+        extra.insert(0, _match.group().strip())
+        name_to_process = RE_NAME_4.sub('', name_to_process).strip()
+
+    parts = name_to_process.strip().split()
+
+    if len(parts) > 1:
+        parts[0], parts[-1] = parts[-1], parts[0]
+    elif parts and parts[0] == 'anonymous':
+        parts.insert(0, '0')
+    parts.extend(extra)
+    return ' '.join(parts)
+
+
+################################################################################
+
+def _build_contributors_table(names: list[str]) -> str:
+    """Build the three-column RST list-table for the contributors list.
+
+    Args:
+        names (list): Lines read from the contributors list.
+
+    Returns:
+        str: RST list-table containing the sorted contributors.
+    """
+    names_dict: dict[str, str] = {}
+    for name in names:
+        name = name.strip()
+        if not name or name.startswith('#'):
+            continue
+        name = name.split(' #', 1)[0].strip()
+        names_dict[_make_sort_name(name.lower())] = name
+
+    table = ".. list-table::\n   :header-rows: 0\n   :widths: 1 1 1\n\n"
+    count = 0
+    for _key, name in sorted(names_dict.items()):
+        table += f"   {' ' if count else '*'}  -  {name}\n"
+        count = (count + 1) % 3
+    table += "      -\n" * ((3 - count) % 3)
+    return table
+
+
+################################################################################
+
+def build_acknowledgements_file() -> None:
+    """Generate the acknowledgements page from the template and contributors list.
+    """
+    ack_root = os.path.join('about_picard', 'acknowledgements')
+    ack_template = ack_root + '_template.txt'
+    ack_rst = ack_root + '.rst'
+
+    try:
+        with open(ack_template, 'r', encoding='utf8') as f:
+            text = f.read()
+    except OSError:
+        print("ERROR: There was an error reading the acknowledgements page template.")
+        return
+
+    try:
+        with open('contributors.txt', 'r', encoding='utf8') as f:
+            names = f.readlines()
+    except OSError:
+        print("ERROR: There was an error reading the contributors list.")
+        return
+
+    try:
+        with open(ack_rst, 'w', encoding='utf8') as f:
+            f.write(text.replace('{contributors}', _build_contributors_table(names)))
+    except OSError:
+        print("ERROR: There was an error writing the acknowledgements page file.")
 
 
 ################################################################################

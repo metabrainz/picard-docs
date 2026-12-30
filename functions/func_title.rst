@@ -6,7 +6,7 @@
 $title
 ======
 
-| **$title(text)**
+| **$title(text[,word1,word2,…])**
 | Category: Text
 | Since Picard 2.1
 
@@ -14,11 +14,14 @@ Returns ``text`` with the first letter of every word capitalized.
 
 Other characters are left unchanged.
 
+If optional ``word1, word2, …`` arguments are given, those words are kept lowercase when they are not the first or last word of a title or major punctuation segment (``:``, ``?``, ``!``, ``—``, ``：``, ``？``, ``！``).
+
 **Examples:**
 
 .. code-block:: taggerscript
 
    $title(aBc deF ghi)                        ==>  "ABc DeF Ghi"
+   $title(the lord of the rings,of,the)       ==>  "The Lord of the Rings"
    $set(album,$title(%album%))
    $title(THIS TEXT IS ALL CAPITALS)          ==>  "THIS TEXT IS ALL CAPITALS"
    $title($lower(THIS TEXT IS ALL CAPITALS))  ==>  "This Text Is All Capitals"

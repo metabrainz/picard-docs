@@ -6,12 +6,23 @@
 $pad
 ====
 
-| **$pad(text,length,character)**
+| **$pad(text,length,character[,mode])**
 | Category: Text
+| ``mode`` parameter added in Picard 3.1
 
 Adds copies of ``character`` to the beginning of ``text``, one for each character missing to reach ``length``.
 
 ``length`` is limited to 1000 characters. ``character`` is expected to be a single character. A longer value is added in full for each missing character, so the result is longer than ``length`` (for example, ``$pad(abc,5,xy)`` returns ``xyxyabc``: two characters are missing, so ``xy`` is added twice).
+
+If ``character`` is a string of more than one character, the default behavior can be overridden by the optional ``mode`` parameter. Valid values for ``mode`` are '-', '=' and '+'.
+
+If ``mode`` is '-', copies of ``character`` are added to the beginning of ``text`` such that the total length does not exceed ``length`` (it can be shorter).
+
+If ``mode`` is '=', copies of ``character`` (in full or partially) are added to the beginning of ``text`` such that the total length is exactly ``length``.
+
+If ``mode`` is '+', copies of ``character`` are added to the beginning of ``text`` such that the total length is at least ``length`` (it can be longer).
+
+If ``mode`` is not specified or is not valid, the default behavior is used.
 
 If ``length`` is not a valid integer, an empty string is returned.
 
@@ -19,9 +30,12 @@ If ``length`` is not a valid integer, an empty string is returned.
 
 .. code-block:: taggerscript
 
-   $pad(7,3,0)     ==>  "007"
-   $pad(abc,5,xy)  ==>  "xyxyabc"
-   $pad(abc,5,+)   ==>  "++abc"
-   $pad(abc,0,+)   ==>  "abc"
-   $pad(abc,5,)    ==>  "abc"
-   $pad(abc,x,+)   ==>  ""
+   $pad(7,3,0)       ==>  "007"
+   $pad(abc,5,xy)    ==>  "xyxyabc"
+   $pad(abc,5,+)     ==>  "++abc"
+   $pad(abc,0,+)     ==>  "abc"
+   $pad(abc,5,)      ==>  "abc"
+   $pad(abc,x,+)     ==>  ""
+   $pad(abc,6,xy,-)  ==>  "xyabc"
+   $pad(abc,6,xy,+)  ==>  "xyxyabc"
+   $pad(abc,6,xy,=)  ==>  "xyxabc"
