@@ -44,12 +44,12 @@ import sys
 import tempfile
 from typing import NamedTuple
 
-import jinja2
 from babel.messages import Catalog
 from babel.messages.pofile import (
     read_po,
     write_po,
 )
+import jinja2
 
 
 ROOT = Path(__file__).resolve().parent
@@ -97,7 +97,7 @@ def inline(markdown: str) -> str:
     pos = 0
     for match in _INLINE_RE.finditer(markdown):
         if match.start() > pos:
-            pieces.append((_escape_text(markdown[pos:match.start()]), False))
+            pieces.append((_escape_text(markdown[pos : match.start()]), False))
         if match.group('code') is not None:
             pieces.append((f'``{match.group("code")}``', True))
         elif match.group('bold') is not None:
@@ -240,7 +240,9 @@ def translation_pairs(name: str, nodes: list[Node], other: dict | None) -> list[
     if [_kind(node) for node in nodes] != [_kind(node) for node in other_nodes]:
         warn(f'${name}: the structure of the translation differs, not translated')
         return []
-    return [pair for node, other_node in zip(nodes, other_nodes) for pair in zip(_messages(node), _messages(other_node))]
+    return [
+        pair for node, other_node in zip(nodes, other_nodes) for pair in zip(_messages(node), _messages(other_node))
+    ]
 
 
 # Rendering -------------------------------------------------------------------
@@ -369,7 +371,10 @@ def check_documentation_version(picard: Path, version: str) -> None:
         return
     tag = _git(picard, 'describe', '--tags', '--exact-match', check=False).stdout.strip()
     if not tag.startswith(f'release-{match.group(1)}.{match.group(2)}.'):
-        warn(f'this is the documentation branch {branch}, but Picard is at {version}, not at a release tag release-{match.group(1)}.{match.group(2)}.x (see --picard-ref)')
+        warn(
+            f'this is the documentation branch {branch}, but Picard is at {version}, '
+            f'not at a release tag release-{match.group(1)}.{match.group(2)}.x (see --picard-ref)'
+        )
 
 
 def fetch_json(path: Path, locale: str | None, workdir: Path) -> dict | None:
@@ -402,7 +407,9 @@ def fetch_json(path: Path, locale: str | None, workdir: Path) -> dict | None:
         raise GenerationError(f'picard-cli failed:\n{result.stdout}{result.stderr}')
     data = json.loads(output.read_text(encoding='utf-8'))
     if any('labels' not in entry['fields'] for entry in data['entries']):
-        raise GenerationError('this version of Picard does not provide the "labels" and "warnings" fields in its JSON documentation')
+        raise GenerationError(
+            'this version of Picard does not provide the "labels" and "warnings" fields in its JSON documentation'
+        )
     return data
 
 
@@ -438,7 +445,9 @@ def write_catalog(path: Path, locale: str, pairs: list[tuple[str, str]]) -> None
     write_po(buffer, catalog, width=76, include_lineno=False, sort_output=False)
     # Replace the headers by the ones needed to read the file, which also keeps the output the same whatever the version of Babel
     text = buffer.getvalue().decode('utf-8')
-    text = re.sub(r'^msgid ""\nmsgstr ""\n(?:".*\n)+', lambda _match: PO_HEADER.format(locale=locale), text, count=1, flags=re.M)
+    text = re.sub(
+        r'^msgid ""\nmsgstr ""\n(?:".*\n)+', lambda _match: PO_HEADER.format(locale=locale), text, count=1, flags=re.M
+    )
     write_text(path, text)
 
 
@@ -458,7 +467,9 @@ def write_type_lists(entries: list[dict]) -> None:
         filename = f'type_{function_type}.txt'
         write_text(FUNCTIONS_DIR / filename, render_type_list(names))
         if f'.. include:: {filename}' not in page:
-            warn(f'functions/list_by_type.rst does not include functions/{filename}, the {function_type} functions are not listed')
+            warn(
+                f'functions/list_by_type.rst does not include functions/{filename}, the {function_type} functions are not listed'
+            )
 
 
 def generate(english: dict, localized: dict[str, dict]) -> list[str]:
@@ -516,10 +527,18 @@ def main(argv: list[str] | None = None) -> int:
         help='checkout of Picard, cloned if missing (default: $PICARD_DIR or .cache/picard)',
     )
     parser.add_argument('--picard-repo', default=DEFAULT_PICARD_REPO, help='where to clone Picard from')
-    parser.add_argument('--picard-ref', default=DEFAULT_PICARD_REF, help=f'revision to use (default: {DEFAULT_PICARD_REF})')
-    parser.add_argument('--no-update', action='store_true', help='use the checkout as it is, without fetching or switching revision')
-    parser.add_argument('--locale', action='append', help='only generate the translation of this locale, can be repeated')
-    parser.add_argument('--verify', action='store_true', help='check the generated catalogs against the messages extracted by Sphinx')
+    parser.add_argument(
+        '--picard-ref', default=DEFAULT_PICARD_REF, help=f'revision to use (default: {DEFAULT_PICARD_REF})'
+    )
+    parser.add_argument(
+        '--no-update', action='store_true', help='use the checkout as it is, without fetching or switching revision'
+    )
+    parser.add_argument(
+        '--locale', action='append', help='only generate the translation of this locale, can be repeated'
+    )
+    parser.add_argument(
+        '--verify', action='store_true', help='check the generated catalogs against the messages extracted by Sphinx'
+    )
     args = parser.parse_args(argv)
 
     try:

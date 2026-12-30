@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
-"""Sphinx extension to add a Picard Tagger Script lexer.
-"""
+"""Sphinx extension to add a Picard Tagger Script lexer."""
+# Copyright (C) 2024 Philipp Wolfer
 
 from pygments.lexer import RegexLexer
 from pygments.token import (
@@ -14,8 +13,8 @@ from sphinx.application import Sphinx
 
 
 class TaggerScriptLexer(RegexLexer):
-    """Pygments lexer for Picard Tagger Script syntax.
-    """
+    """Pygments lexer for Picard Tagger Script syntax."""
+
     name = 'Tagger script lexer'
     aliases = ['taggerscript']
     filenames = ['*.pts']
@@ -40,7 +39,6 @@ class TaggerScriptLexer(RegexLexer):
 
 
 def setup(sphinx: Sphinx):
-    """Setup method to initialize this extension.
-    """
+    """Setup method to initialize this extension."""
     sphinx.add_lexer('taggerscript', TaggerScriptLexer)
     return dict(parallel_read_safe=True)

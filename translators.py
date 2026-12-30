@@ -54,6 +54,7 @@ RE_GITLOG_AUTHORS = re.compile(r'^\s*(Author|Co-authored-by):\s+(.+)\s+<([^>]*)'
 
 ######################################################################################
 
+
 def get_domain(email: str) -> str:
     """Extract the domain portion of an email address.
 
@@ -67,6 +68,7 @@ def get_domain(email: str) -> str:
 
 
 ######################################################################################
+
 
 def extract_authors_from_gitlog(path: str, debug: bool = False) -> set:
     """Read the git commit log and extract the list of authors for a file.
@@ -101,6 +103,7 @@ def extract_authors_from_gitlog(path: str, debug: bool = False) -> set:
 
 
 ######################################################################################
+
 
 def get_translation_counts(file: str, translation_counts: tuple, language: str, language_titles: dict) -> tuple:
     """Update the counts of total strings to translate and translated strings
@@ -168,6 +171,7 @@ def get_translation_counts(file: str, translation_counts: tuple, language: str, 
 
 ######################################################################################
 
+
 def get_po_files():
     """Gets the translation files to process.
 
@@ -190,6 +194,7 @@ def get_po_files():
 
 
 ######################################################################################
+
 
 def main() -> None:
     """Main processing method.  Reviews the git history for all translation files and
@@ -215,8 +220,8 @@ def main() -> None:
 
         # Tuple of (total translation stings, number of translated strings)
         completion[language] = get_translation_counts(
-            filepath, completion[language] if language in completion else (0, 0),
-            language, language_titles)
+            filepath, completion[language] if language in completion else (0, 0), language, language_titles
+        )
 
         # Example of only displaying debug output for a single locale.
         # authors = extract_authors_from_gitlog(filepath, debug=language == 'pt_BR')

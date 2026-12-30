@@ -1,10 +1,8 @@
-"""Configuration file for the Sphinx documentation builder.
-"""
+"""Configuration file for the Sphinx documentation builder."""
 
 # This file only contains a selection of the most common options. For a full
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
-
 
 import datetime
 import os
@@ -35,7 +33,7 @@ project = 'MusicBrainz Picard'
 version = 'v3.0'
 
 author = 'Bob Swift'
-copyright = f'{this_year}, MetaBrainz Foundation.'     # pylint: disable=redefined-builtin
+copyright = f'{this_year}, MetaBrainz Foundation.'  # pylint: disable=redefined-builtin
 
 # -- Language information ----------------------------------------------------
 
@@ -149,7 +147,7 @@ html_copy_source = False
 
 # -- Options for LaTeX / PDF output ------------------------------------------
 
-release = version   # For display on cover of PDF document
+release = version  # For display on cover of PDF document
 
 latex_engine = 'lualatex'
 
@@ -177,7 +175,9 @@ latex_elements = {
 \setmonofont{DejaVu Sans Mono}
 \setlength{\headheight}{14pt}
 \addtolength{\topmargin}{-1.6pt}
-\newcommand\sphinxbackoftitlepage{''' + my_notice + r'''}
+\newcommand\sphinxbackoftitlepage{'''
+    + my_notice
+    + r'''}
 ''',
     'extraclassoptions': 'openany',
 }
