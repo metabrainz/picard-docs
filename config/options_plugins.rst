@@ -213,16 +213,18 @@ From this menu, you can toggle the enabled status of the plugin, uninstall, rein
 
    .. image:: images/options-interface-quick-menu-plugin-options.png
       :align: center
-      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be pinned
+      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be selected
+
+   |
 
 .. only:: latex
 
    .. image:: images/options-interface-quick-menu-plugin-options.png
       :width: 75%
       :align: center
-      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be pinned
+      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be selected
 
-Boolean options from an enabled plugin can be pinned in the :doc:`options_interface_quick_menu` and toggled from :menuselection:`"Options --> Quick settings"`.
+Boolean options from an enabled plugin can also be selected in the :doc:`options_interface_quick_menu` page and toggled from the :menuselection:`"Options --> Quick settings"` menu.
 
 .. only:: html and not epub
 

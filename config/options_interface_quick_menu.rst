@@ -31,26 +31,33 @@ The user can select which options settings appear in this :menuselection:`"Quick
 
 All selected option settings will appear in the :menuselection:`"Quick settings"` menu, and if there are no option settings selected the :menuselection:`"Quick settings"` menu will only include the link to options page where the quick settings menu items are selected.
 
+Plugin Options
+--------------
+
 .. only:: not latex
 
    .. image:: images/options-interface-quick-menu-plugin-options.png
       :align: center
-      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be pinned
+      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be selected
+
+   |
 
 .. only:: latex
 
    .. image:: images/options-interface-quick-menu-plugin-options.png
       :width: 75%
       :align: center
-      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be pinned
+      :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be selected
 
-Boolean options from an enabled plugin can also be pinned in the "Quick Settings Menu" section of the :menuselection:`"Options --> Options..."` window and toggled from the :menuselection:`"Quick settings"` menu. Non-boolean plugin options are not listed.
+Boolean options from an enabled plugin can also be selected in the "Quick Settings Menu" section of the :menuselection:`"Options --> Options..."` window and toggled from the :menuselection:`"Quick settings"` menu. Non-boolean plugin options are not available for selection for inclusion in the :menuselection:`"Quick settings"` menu.
 
 .. only:: not latex
 
    .. image:: images/options-interface-quick-menu-plugin-tooltip.png
       :align: center
       :alt: Quick settings menu with the plugin option Calculate album gain/peak checked and a tooltip naming the plugin ReplayGain 2.0
+
+   |
 
 .. only:: latex
 
@@ -61,4 +68,4 @@ Boolean options from an enabled plugin can also be pinned in the "Quick Settings
 
 If a plugin option title is unique in the menu, that title is shown as-is. If the title clashes with another item, the plugin option is shown as ``Option (Plugin)``. Every plugin row has a tooltip naming the plugin.
 
-If the plugin is disabled or removed, those toggles are hidden from the :menuselection:`"Quick settings"` menu until the plugin is enabled again. The pin is kept, so the option is shown again when the plugin is enabled.
+If the plugin is disabled or removed, those toggles are hidden from the :menuselection:`"Quick settings"` menu until the plugin is reinstalled or enabled again. The selection in the "Quick Settings Menu" section of the :menuselection:`"Options --> Options..."` window is kept, so the option is shown again when the plugin is enabled. :guilabel:`Restore Defaults` clears hidden selections.
