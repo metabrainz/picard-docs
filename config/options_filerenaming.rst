@@ -77,6 +77,20 @@ These options determine how Picard handles files when they are saved with update
 
    Select this option to let Picard change the file and directory names of your files when it saves them, in order to make the file and directory names consistent with the new metadata.
 
+.. _opt_filerenaming_companion_file_extensions:
+
+**Rename and move files with these extensions together with the audio file**
+
+   As of Picard version 3.1, files that belong to a single audio file, such as lyrics, can be renamed and moved together with it. Enter the extensions of these files, separated by spaces. The default is ".lrc". Clear the field to turn this off. The option is available if at least one of "Rename files when saving" and "Move files when saving" is selected.
+
+   A file is only handled if it is in the same directory as the audio file and has the same name, with the extension either replaced or added. For example, when "track03.mp3" is saved as "01 - Bohemian Rhapsody.mp3", then "track03.lrc" becomes "01 - Bohemian Rhapsody.lrc" and "track03.mp3.lrc" becomes "01 - Bohemian Rhapsody.mp3.lrc". Files that belong to the whole release, such as "cover.jpg", are not affected. Wildcards and the extensions of supported audio formats cannot be used. On case-sensitive file systems ".lrc" does not match "track03.LRC", so add both ".lrc" and ".LRC" if needed.
+
+   If a file with the new name already exists, it is only replaced if "Overwrite existing files" is selected. Otherwise the existing file is kept, and the other one stays in the source directory under its old name.
+
+   .. note::
+
+      This option takes precedence over :ref:`"Move additional files" <opt_filerenaming_move_additional_files>`. If the patterns there include "\*.lrc", lyrics with the same name as the audio file are renamed with it instead of being moved under their old name. Lyrics of other files loaded in Picard stay in place until those files are saved. Any other files matching "\*.lrc" are still moved without being renamed.
+
 .. _opt_filerenaming_active_file_naming_script:
 
 **Active file naming script**
