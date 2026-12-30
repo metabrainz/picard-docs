@@ -3,7 +3,7 @@
 :index:`Submitting Cluster as a Release <cluster; submitting, release; submitting>`
 ===================================================================================
 
-Picard can assist you in submitting information to the MusicBrainz database by automatically populating the submission form on the website with data from your files. This is typically used when you have the music files for an album, but it is not yet available on MusicBrainz.
+Picard can assist you in submitting information to the MusicBrainz database by populating the submission form on the website with data from your files after you review it on a page in Picard. This is typically used when you have the music files for an album, but it is not yet available on MusicBrainz.
 
 Submitting multiple tracks as a cluster
 ----------------------------------------
@@ -82,11 +82,11 @@ Step 4
 When the option is selected, Picard opens a review page in your browser where you can adjust how the metadata is seeded and preview the result before sending it to MusicBrainz:
 
 - :guilabel:`Split multiple artists` controls whether multi-artist credits are split into separate artists.
-- :guilabel:`Artist source tag` selects whether to use ``Auto``, the plural tags (``artists`` / ``albumartists``), or the singular tags (``artist`` / ``albumartist``).
-- :guilabel:`Join phrase mode` chooses between keeping join phrases from the artist credit or using :guilabel:`Custom join phrase`.
-- :guilabel:`Date tag` selects whether to use ``Auto`` (``releasedate``, then ``date``), ``releasedate`` only, or ``date`` only.
+- :guilabel:`Artist source tag` selects whether to use :guilabel:`Auto`, the plural tags (``artists`` / ``albumartists``), or the singular tags (``artist`` / ``albumartist``).
+- :guilabel:`Join phrase mode` chooses between keeping join phrases from the artist credit or using :guilabel:`Custom join phrase` (used only when :guilabel:`Custom` is selected).
+- :guilabel:`Date tag` selects whether to use :guilabel:`Auto` (``releasedate``, then ``date``), ``releasedate`` only, or ``date`` only.
 
-Artists that will be linked by MusicBrainz ID are marked with an ``MBID`` badge in the preview. You can select :guilabel:`Update preview` to refresh the preview, or :guilabel:`Reset defaults` to restore the default options. When you are ready, select :guilabel:`Add release to MusicBrainz`. Picard remembers your last-used options separately for releases and standalone recordings.
+Artists that will be linked by MusicBrainz ID are marked with an ``MBID`` badge in the preview. You can select :guilabel:`Update preview` to refresh the preview, or :guilabel:`Reset defaults` to reset the preview to the default options without changing your saved options. When you are ready, select :guilabel:`Add release to MusicBrainz`. Picard remembers your last-used options separately for releases and standalone recordings, updating them only when you submit.
 
 Step 5
 +++++++
@@ -119,7 +119,7 @@ Selecting :guilabel:`Continue` will open an "Add Release" edit screen with the f
 Submitting a single track
 --------------------------
 
-You can also use this feature to submit a single track as a release or as a standalone recording. To do this, right-click the file and select either :menuselection:`"Submit file as standalone recording..."` or :menuselection:`"Submit file as release..."` as appropriate. Picard opens the same review page before sending the data to MusicBrainz (for standalone recordings, the :guilabel:`Date tag` option is omitted and options are remembered separately from releases). Again, be sure to confirm the information has been correctly entered in accordance with the `MusicBrainz Style Guides <https://musicbrainz.org/doc/Style>`_ and that the artist and release groups have been matched to existing items as appropriate. You should also add an edit note citing the source of the information.
+You can also use this feature to submit a single track as a release or as a standalone recording. To do this, right-click the file and select either :menuselection:`"Submit file as standalone recording..."` or :menuselection:`"Submit file as release..."` as appropriate. Picard opens the same review page before sending the data to MusicBrainz; for standalone recordings, the :guilabel:`Date tag` option is omitted, the submit button reads :guilabel:`Add recording to MusicBrainz`, and options are remembered separately from releases. Again, be sure to confirm the information has been correctly entered in accordance with the `MusicBrainz Style Guides <https://musicbrainz.org/doc/Style>`_ and that the artist and release groups have been matched to existing items as appropriate. You should also add an edit note citing the source of the information.
 
 .. raw:: latex
 
