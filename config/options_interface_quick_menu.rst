@@ -10,6 +10,8 @@ Picard version 3 introduced a new :menuselection:`"Options --> Quick settings"` 
    .. image:: images/options-interface-quick-menu-example.png
       :align: center
 
+   |
+
 .. only:: latex
 
    .. image:: images/options-interface-quick-menu-example.png
@@ -31,8 +33,8 @@ The user can select which options settings appear in this :menuselection:`"Quick
 
 All selected option settings will appear in the :menuselection:`"Quick settings"` menu, and if there are no option settings selected the :menuselection:`"Quick settings"` menu will only include the link to options page where the quick settings menu items are selected.
 
-Plugin Options
---------------
+Options From Plugins
+--------------------
 
 .. only:: not latex
 
