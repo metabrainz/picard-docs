@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MusicBrainz Picard v2.11.0rc1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 12:16-0700\n"
+"POT-Creation-Date: 2026-12-26 12:45-0600\n"
 "PO-Revision-Date: 2026-07-30 19:23+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Catalan <https://translations.metabrainz.org/projects/picard-"
@@ -23,11 +23,11 @@ msgstr ""
 msgid ":index:`Tag Options <configuration; tag options>`"
 msgstr ":index:`Opcions d'etiquetes <configuració; opcions d'etiquetes>`"
 
-#: ../../config/options_tags.rst:17
+#: ../../config/options_tags.rst:19
 msgid "**Write tags to files**"
 msgstr "**Escriu les etiquetes als fitxers**"
 
-#: ../../config/options_tags.rst:19
+#: ../../config/options_tags.rst:21
 msgid ""
 "Uncheck to disable Picard from writing metadata to your files. Picard may "
 "still move or rename your files according to your settings."
@@ -36,11 +36,11 @@ msgstr ""
 "fitxers. És possible que Picard encara mogui o canviï el nom dels fitxers "
 "segons els paràmetres."
 
-#: ../../config/options_tags.rst:21
+#: ../../config/options_tags.rst:25
 msgid "**Preserve timestamps of tagged files**"
 msgstr "**Conserva les marques temporals dels fitxers etiquetats**"
 
-#: ../../config/options_tags.rst:23
+#: ../../config/options_tags.rst:27
 msgid ""
 "If checked, Picard will not update the \"Last Modified\" date and time of "
 "your music files when it writes new tags to them."
@@ -48,29 +48,31 @@ msgstr ""
 "Si marqueu aquesta opció, Picard no actualitzarà la data i hora de «Darrera "
 "modificació» dels fitxers de música en escriure-hi etiquetes noves."
 
-#: ../../config/options_tags.rst:25
+#: ../../config/options_tags.rst:31
 #, fuzzy
 msgid "**Clear existing tags**"
 msgstr "**Esborra les etiquetes existents**"
 
-#: ../../config/options_tags.rst:27
+#: ../../config/options_tags.rst:33
 #, fuzzy
 msgid ""
 "Checking this will remove all existing metadata and leave your files with "
 "only MusicBrainz metadata. Information you may have added through another "
-"media player such as \"genre\", \"comments\" or \"ratings\" will be removed."
+"media player such as \"genre\", \"comments\" or \"ratings\" will be removed. "
+"To keep ratings, see \"Preserve these tags from being cleared or overwritten "
+"with MusicBrainz data\" below."
 msgstr ""
 "Si marqueu aquesta opció, se suprimiran totes les metadades existents i els "
 "fitxers només contindran metadades de MusicBrainz. Se suprimirà la "
 "informació que hàgiu afegit des d'un altre reproductor, com ara el gènere, "
 "els comentaris o les puntuacions."
 
-#: ../../config/options_tags.rst:29
+#: ../../config/options_tags.rst:37
 #, fuzzy
 msgid "**Keep embedded images when clearing tags**"
 msgstr "**Conserva les imatges incrustades en esborrar les etiquetes**"
 
-#: ../../config/options_tags.rst:31
+#: ../../config/options_tags.rst:39
 #, fuzzy
 msgid ""
 "The default is for Picard to remove any embedded images from the files when "
@@ -81,35 +83,35 @@ msgstr ""
 "esborrar les etiquetes existents. Si marqueu aquesta opció, les imatges "
 "incrustades es conservaran."
 
-#: ../../config/options_tags.rst:33
+#: ../../config/options_tags.rst:43
 #, fuzzy
 msgid "**Remove ID3 tags from FLAC files**"
 msgstr "**Escriu les etiquetes als fitxers**"
 
-#: ../../config/options_tags.rst:35
+#: ../../config/options_tags.rst:45
 msgid ""
 "Check to remove ID3 tags from FLAC files - Vorbis Comments are recommended "
 "for FLAC files. Picard will write Vorbis Comments to FLAC files regardless "
 "of this setting."
 msgstr ""
 
-#: ../../config/options_tags.rst:37
+#: ../../config/options_tags.rst:49
 #, fuzzy
 msgid "**Remove APEv2 tags from MP3 files**"
 msgstr "**Escriu les etiquetes als fitxers**"
 
-#: ../../config/options_tags.rst:39
+#: ../../config/options_tags.rst:51
 msgid ""
 "Check to remove APEv2 tags from MP3 files - ID3 is recommended for MP3 "
 "files. Picard will write ID3 tags to MP3 files regardless of this setting."
 msgstr ""
 
-#: ../../config/options_tags.rst:41
+#: ../../config/options_tags.rst:55
 #, fuzzy
 msgid "**Fix missing seekpoints for FLAC files**"
 msgstr "**Corregeix els punts de cerca absents en els fitxers FLAC**"
 
-#: ../../config/options_tags.rst:43
+#: ../../config/options_tags.rst:57
 #, fuzzy
 msgid ""
 "Some software has issues handling FLAC files that have an empty seek table "
@@ -121,7 +123,7 @@ msgstr ""
 "suprimiran els blocs de taula de cerca buits (i, per tant, sense ús) dels "
 "fitxers en desar-los."
 
-#: ../../config/options_tags.rst:45
+#: ../../config/options_tags.rst:61
 #, fuzzy
 msgid ""
 "**Preserve these tags from being cleared or overwritten with MusicBrainz "
@@ -130,7 +132,7 @@ msgstr ""
 "**Impedeix que aquestes etiquetes s'esborrin o siguin reemplaçades per dades "
 "de MusicBrainz**"
 
-#: ../../config/options_tags.rst:47
+#: ../../config/options_tags.rst:63
 #, fuzzy
 msgid ""
 "This is an advanced option: If you have tags which you need to preserve, "
@@ -139,25 +141,37 @@ msgstr ""
 "Això és una opció avançada: si hi ha etiquetes que voleu preservar, indiqueu-"
 "ne el nom aquí perquè Picard deixi de sobreescriure-les."
 
-#: ../../config/options_tags.rst:49
+#: ../../config/options_tags.rst:65
+msgid "To preserve ratings, enter one of the following:"
+msgstr ""
+
+#: ../../config/options_tags.rst:67
+msgid "``rating`` keeps all ratings in the file."
+msgstr ""
+
+#: ../../config/options_tags.rst:68
+msgid ""
+"``rating:user@example.com`` keeps only that user's rating (Vorbis and ID3 "
+"tags only)."
+msgstr ""
+
+#: ../../config/options_tags.rst:70
+msgid ""
+"Ratings from MusicBrainz won't replace a preserved rating, even if \"Clear "
+"existing tags\" is disabled."
+msgstr ""
+
+#: ../../config/options_tags.rst:74
 msgid "**Do not sanitize dates for these tag formats**"
 msgstr ""
 
-#: ../../config/options_tags.rst:51
+#: ../../config/options_tags.rst:76
 msgid ""
 "Normally Picard will sanitize the dates stored in tags. This option allows "
 "you to override that sanitization for the selected formats."
 msgstr ""
 
-#: ../../config/options_tags.rst:57
+#: ../../config/options_tags.rst:82
 #, fuzzy
-msgid ""
-"Details: :doc:`options_tags_compatibility_id3` / :doc:"
-"`options_tags_compatibility_aac` / :doc:`options_tags_compatibility_ac3` / :"
-"doc:`options_tags_compatibility_wave`"
-msgstr ""
-"Detalls: :doc:`options_before_tagging` / "
-":doc:`options_tags_compatibility_id3` / "
-":doc:`options_tags_compatibility_aac` / "
-":doc:`options_tags_compatibility_ac3` / "
-":doc:`options_tags_compatibility_wave`"
+msgid "Details: :doc:`options_tags_compatibility_id3` / :doc:`options_tags_compatibility_aac` / :doc:`options_tags_compatibility_ac3` / :doc:`options_tags_compatibility_wave`"
+msgstr "Detalls: :doc:`options_before_tagging` / :doc:`options_tags_compatibility_id3` / :doc:`options_tags_compatibility_aac` / :doc:`options_tags_compatibility_ac3` / :doc:`options_tags_compatibility_wave`"
