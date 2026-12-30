@@ -86,7 +86,7 @@ When the option is selected, Picard opens a review page in your browser showing 
 - :guilabel:`Join phrase mode` chooses between keeping join phrases from the artist credit or using :guilabel:`Custom join phrase` (used only when :guilabel:`Custom` is selected).
 - :guilabel:`Date tag` selects whether to use :guilabel:`Auto` (``releasedate``, then ``date``), ``releasedate`` only, or ``date`` only.
 
-Artists that will be linked by MusicBrainz ID are marked with an ``MBID`` badge linking to the artist page on MusicBrainz. You can select :guilabel:`Update preview` to refresh the preview, or :guilabel:`Reset defaults` to reset the preview to the default options without changing your saved options. Picard remembers your last-used options separately for releases and standalone recordings whenever you update the preview. When you are ready, select :guilabel:`Open release editor on MusicBrainz`.
+Artists that will be linked by MusicBrainz ID are marked with an ``MBID`` badge linking to the artist page on MusicBrainz. You can select :guilabel:`Update preview` to refresh the preview, or :guilabel:`Reset defaults` to reset the preview and your remembered options back to the defaults. Picard remembers your last-used options separately for releases and standalone recordings whenever you update the preview. When you are ready, select :guilabel:`Open release editor on MusicBrainz`.
 
 .. only:: not latex
 
