@@ -1,16 +1,16 @@
 # Publishing the Documentation
 
-Documentation versions are published as `v{major}.{minor}` only (based on the corresponding `v{major}.{minor}` branch) and do not include the `micro` component of the version number that is added for maintenance or "patch" versions. The `main` branch is published as the `latest` version, which may include changes or functionality from a pre-release version of Picard. The `next_version` branch is used to collect changes prior to a `v{major}.{minor}` pre-release version of Picard being issued. Once this pre-release version of Picard version is made available, the `next_version` branch is merged into the `main` branch so that the documentation is published to the website as the `latest` version. A new `v{major}.{minor}` branch can also be created based on the `main` branch so that the documentation is also published to the website as the `v{major}.{minor}` version, although this is typically not done until the Picard `v{major}.{minor}` version is released as "final" rather than as a pre-release.
+Documentation versions are published as `v{major}.{minor}` only (based on the corresponding `v{major}.{minor}` branch) and do not include the `micro` component of the version number that is added for maintenance or "patch" versions. The `main` branch is published as the `latest` version, and is intended to match the `master` branch of Picard (which may include changes or functionality not currently released). A new `v{major}.{minor}` branch can also be created based on the `main` branch so that the documentation is also published to the website as the `v{major}.{minor}` version, although this is typically not done until the Picard `v{major}.{minor}` version is released as "final" rather than as a pre-release.
 
 ## Picard Development Phase
 
-When development begins on a new `v{major}.{minor}` version of Picard, the `main` branch of the documentation repository is merged into the `next_version` branch to ensure that all previous changes are included, and to help reduce future merge conflicts.
+When development begins on a new `v{major}.{minor}` version of Picard, the `main` branch of the documentation repository is typically merged into the appropriate `v{major}.{minor}` branch to ensure that all previous changes are included.
 
-During the development of this new version of Picard, any changes to the documentation such as new or modified options or functionality are collected in the `next_version` branch of the documentation repository. This branch is not published to the documentation website.
+During the development of this new version of Picard, any changes to the documentation such as new or modified options or functionality are collected in the `main` branch of the documentation repository. This allows the latest published documentation to match the Picard code base `master` branch.
 
 ## Picard Pre-Release Testing Phase
 
-When the new `v{major}.{minor}` pre-release (alpha, beta or release candidate) version of Picard is made available for testing, the `next_version` branch of the documentation is merged into the `main` branch so that the documentation is published to the website as the `latest` version. Any further documentation updates for this new version are added to the `main` branch. Optionally during this testing phase, the `next_version` branch can be updated so that it is synchronized with the `main` branch in preparation for the next new `v{major}.{minor}` version of Picard.
+When the new `v{major}.{minor}` pre-release (alpha, beta or release candidate) version of Picard is made available for testing, the `main` branch of the documentation provides the documentation published to the website as the `latest` version. Any further documentation updates for this new version are added to the `main` branch.
 
 Optionally, a new `v{major}.{minor}` branch can also be created based on the `main` branch so that the documentation is also published to the website as the `v{major}.{minor}` version, although this is typically not done until the Picard `v{major}.{minor}` version is released as "final" rather than as a pre-release. Note that if this new `v{major}.{minor}` branch is created, any changes merged into the `main` branch should also be merged into the `v{major}.{minor}` branch once the changes are applicable to the (pre-release) version of Picard made publicly available.
 
@@ -32,7 +32,7 @@ The system publishes documentation from the `main` branch (as "latest" version) 
 
 When a new `v{major}.{minor}` branch is added, it will be automatically added as a new `v{major}.{minor}` version to the documentation website.
 
-Branches other than `main` and those in the format `v{major}.{minor}` will not be published by default. This allows collecting future updates in branches such as the `next_version` branch.
+Branches other than `main` and those in the format `v{major}.{minor}` will not be published by default. This allows collecting future updates in branches such as a `next_version` branch.
 
 To avoid potential problems, `v{major}.{minor}` tags should **not** be added to commits in the documentation repository.
 

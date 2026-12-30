@@ -12,7 +12,9 @@ This is the main branch (called `main`) for the repository.
 
 - This branch is the one connected to Weblate for translations to other locales.
 - The `main` branch is automatically published as the `latest` version on ReadTheDocs whenever changes are merged to the branch.
+- The documentation in this branch is intended to match the code in the `master` branch of the Picard repository.
 - This is typically the target branch for pull requests proposing changes to the current version of the documentation, including upcoming point release versions of the software.
+- When the software is publicly released as a production (non-beta) version, a corresponding stable version branch should be created as `v{major}.{minor}` from the updated `main` branch.
 
 #### Stable Versions
 
@@ -20,14 +22,6 @@ These are branches containing the stable documentation for released versions of 
 
 - These branches will be automatically published as the branch name version (e.g. `v2.13`) on ReadTheDocs whenever changes are merged to the branch.
 - The `main` branch will typically be merged into the highest numbered stable version branch when translations are updated or when the updated point version of the software documented in the `main` branch is released. It is unusual for pull requests to target a stable branch unless some functionality of a higher major version of the software has been backported to an earlier major release (e.g. a new configuration option in the version `v3.0` release is backported to the `v2.13` version).
-
-#### Next Version
-
-This branch is called `next_version`, and is intended to collect documentation changes related to new or changed functionality for an upcoming major version of the software that hasn't yet been publicly released.
-
-- This branch will not be automatically published on ReadTheDocs.
-- The branch will typically be merged into the `main` branch when the software is publicly released.
-- When the software is publicly released as a production (non-beta) version, a corresponding stable version branch should be created as `v{major}.{minor}` from the updated `main` branch. The `next_version` branch should then only be used for documentation changes associated with the next major release version of the software.
 
 ### Directory Structure
 
@@ -44,6 +38,7 @@ This directory contains the configuration files for the documentation project as
 - `index.rst`: Master index for building the HTML documentation.
 - `pdf_build.sh`: BASH script used by `.readthedocs.yaml` to build the PDF documentation file.
 - `pdf.rst`: Master index for building the PDF documentation.
+- `pyproject.toml`: Project configuration.
 - `requirements_dev.txt`: Requirements for developers.
 - `requirements.txt`: Requirements for building the documentation for ReadTheDocs.
 - `tag_mapping.py`: Module to maintain tag mapping information and to automatically generate the tag mapping pages, HTML table and Excel spreadsheet.
@@ -141,19 +136,21 @@ Preparing a new version of the documentation is typically performed in one of tw
 
 ### New Version (Method 1)
 
-This method captures the changes for the new version in a separate branch that will **not** be automatically added to the project on ReadTheDocs. For example in a branch such as `new_version_3`, although the `next_version` branch has been created specifically for this purpose.
+This method captures the changes for the new version in a separate branch that will **not** be automatically added to the project on ReadTheDocs. For example in a branch such as `new_version_4`.
 
 Once the new version of the program is publicly released as a `beta` or `pre-release` version for testing, the steps to follow include:
 
 1. The `main` branch should be merged into the appropriate existing `v{major}.{minor}` branch to ensure that all updates and translations are captured for that version.
 
-2. The "new version" (`next_version`) branch is then merged into the `main` branch in the git repository. This will make the changes available on ReadTheDocs as the `latest` version.
+2. The "new version" (e.g. `new_version_4`) branch is then merged into the `main` branch in the git repository. This will make the changes available on ReadTheDocs as the `latest` version.
 
 3. Updated translation (POT and PO) files should be generated for processing on Weblate on the `main` branch.
 
-4. At this point the "new version" branch can be deleted from the repository, although the default `next_version` branch should not be deleted.
+4. At this point the "new version" branch can be deleted from the repository.
 
 5. Once the production (non-beta) version of Picard is publicly released, a new `v{major}.{minor}` branch should be created from the `main` branch, and pushed to the git repository, which will add the new version to the list of available versions on ReadTheDocs.
+
+**NOTE:** The drawback to using this method is that changes made to the `main` branch could result in significant conflicts when trying to merge the "new version" branch.
 
 ### New Version (Method 2)
 
@@ -161,10 +158,10 @@ This method captures the changes for a new version in the `main` branch. The ste
 
 1. The documentation changes are merged into the `main` branch, thus making them immediately visible in the `latest` version for the project on ReadTheDocs, even if the corresponding updated version of Picard has not been released. When a page from the `latest` revision on ReadTheDocs is displayed, the system is set to provide a brief popup dialog to warn the user that this is the documentation for the latest development version of Picard and that some features may not yet be available. This method allows the user to view new or changed functionality for the upcoming release of Picard.
 
-2. Updated translation (POT and PO) files should be generated for processing on Weblate on the `main` branch.
+2. Updated translation `*.pot` files should be generated on the `main` branch for processing by Weblate. The updated translation `*.po` files will be generated and merged automatically by the Weblate server as translations are updated.
 
 3. Once the corresponding version of Picard has been publicly released, the `main` branch should be merged into the appropriate `v{major}.{minor}` branch (or a new `v{major}.{minor}` branch created from the `main` branch and pushed to the git repository if necessary).
 
 ## Updating Translations
 
-Whenever changes have been merged to the `main` branch of the repository, the translation (POT and PO) files should be updated and merged so that the changes are picked up by Weblate and made available to the translators. The updates can be generated simply by executing the python script `python dev_utils.py build pot` in the root directory of the repository, where they can be staged and merged as a new commit to the `main` branch.
+Whenever changes have been merged to the `main` branch of the repository, the translation `*.pot` files should be updated and merged so that the changes are picked up by Weblate and made available to the translators. The updates can be generated simply by executing the python script `python dev_utils.py build pot` in the root directory of the repository, where they can be staged and merged as a new commit to the `main` branch.

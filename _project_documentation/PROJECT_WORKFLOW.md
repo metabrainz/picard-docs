@@ -31,14 +31,16 @@ Target branch: `main` (or `v{major}.{minor}` for changes to prior versions of th
 
 Once the pull request has received editorial and (if necessary) technical approval and all review comments have been addressed, it is merged into the `main` branch (or `v{major}.{minor}` branch for changes to prior versions of the documentation). In preparation for translation of the changes to other languages, the editor will generate updated translation template `*.pot` files which are uploaded to the Weblate translation server used for the project. The translators are notified through their accounts on Weblate that there are changes requiring translation.
 
+If the change is to the `main` branch but also applies an earlier `v{major}.{minor}` version of the documentation, it will be "cherry picked" and applied to the appropriate earlier `v{major}.{minor}` version of the documentation by one of the maintainers.
+
 ## 4. Updated documentation translated
 
 Source branch: `main` (through Weblate)<br />
 Target branch: `main` (or `v{major}.{minor}` branch for changes to prior versions of the documentation)
 
-The translators provide updated translations to accommodate the changes to the documentation. Depending on the tools used for translating and producing the `*.po` files, the translators may submit pull requests directly for review or the translations can be updated through the Weblate server (preferred). Once a translation pull request has been reviewed and approved, the pull request will be merged. If the translation updates are being managed on the Weblate server, then they will be merged automatically into the `main` branch.
+The translators provide updated translations to accommodate the changes to the documentation. All translations for the `main` branch are handled through Weblate, and will be merged automatically into the `main` branch.
 
-All translation updates to prior versions of the documentation must be submitted as pull requests to the appropriate `v{major}.{minor}` branch rather than the `main` branch.
+All translation updates to prior versions of the documentation must be submitted as pull requests to the appropriate `v{major}.{minor}` branch rather than the `main` branch. The pull requests should contain the updated `*.po` files containing the new or changed translations. Once a translation pull request has been reviewed and approved, the pull request will be merged.
 
 ## 5. Documentation published
 
@@ -50,4 +52,4 @@ Once the translations are complete and merged into the `main` branch, the revise
 
 ## Notes
 
-Pushing / merging to the `main` or `v{major}.{minor}` branches will automatically trigger building the updated documentation files and update the documentation available of the website. This ensures that the latest approved changes are published promptly, although it also means that translations may lag behind the English base language version.
+Pushing / merging to the `main` or `v{major}.{minor}` branches will automatically trigger building the updated documentation files and update the documentation available of the website. This ensures that the latest approved changes are published promptly, although it also means that translations may lag behind the English base language version. Please see [Publishing the Documentation](PUBLISHING_DOCUMENTATION.md) for more information.
