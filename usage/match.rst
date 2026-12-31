@@ -45,6 +45,8 @@ Depending on your previous metadata, Picard will try to guess the matching track
       :width: 75%
       :align: center
 
+At the release level, the **Match** column in the right-hand pane displays an icon for each album indicating what percentage of its tracks have files matched to them. Hovering over the icon shows a tooltip with the match percentage along with the number of missing tracks, duplicate files, extra files, and unmatched files. You can also click the **Match** column header to sort releases by their match percentage. See :doc:`../getting_started/status_icons` for details on the match icons.
+
 Right-clicking an item in the track list brings up a menu of commands, including "Info", "Open in Player", "Open Containing Folder", "Search for similar tracks", "Lookup in Browser", "Generate AcoustID Fingerprints", "Save" and "Remove". In addition, you can re-run any associated plugins or scripts against only the selected item. Right-clicking an items in the left-hand pane will bring up a similar menu of commands.
 
 When you select an item in the right-hand pane, the original and new metadata for the item is displayed. Right-clicking a line in the tag list brings up a menu of commands, including "Edit", "Add to 'Preserved Tags' List", "Remove" and "Add New Tag", along with an option to display the changed tags first.

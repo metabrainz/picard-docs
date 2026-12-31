@@ -137,7 +137,7 @@ Miscellaneous
    * - Fingerprint status
      - An icon showing whether an AcoustID fingerprint has been calculated for the file and, if so, whether it has already been submitted. Hover over the icon for details. The header of this column shows a fingerprint icon instead of the column name.
    * - Match
-     - An icon showing how many of the tracks on the album have files matched to them. Shown only in the Album pane.
+     - An icon showing how many of the tracks on the album have files matched to them. Hover over the icon for a tooltip with the match percentage and counts of missing tracks, duplicate files, extra files, and unmatched files. Shown only in the Album pane.
    * - Modified
      - Shows "Yes" if the album has files with unsaved changes, otherwise "No". Shown only in the Album pane. (*since Picard 3.1*)
    * - Complete

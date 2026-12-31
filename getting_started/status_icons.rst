@@ -54,6 +54,16 @@ When albums and tracks are displayed in the right-hand pane, each line begins wi
    |
 
 
+.. rubric:: Release Match Quality Icons
+
+|img-match-0| |img-match-1| |img-match-2| |img-match-3| |img-match-4| |img-match-5|
+
+   | These icons appear in the **Match** column of the Album pane at the release level, and indicate what percentage of the tracks on the release have matched files. The fill grows and shifts from red toward green as more tracks are matched: red indicates fewer than 56.25% of tracks are matched, four intermediate levels cover 56.25% up to 100%, and a fully green icon indicates that all tracks on the release have at least one matched file.
+   |
+   | Hovering over the icon in the **Match** column displays a tooltip with the match percentage and counts of missing tracks, duplicate files, extra files, and unmatched files. Clicking the **Match** column header sorts releases by their match percentage.
+   |
+
+
 :index:`Track Icons <icons; track>`
 ------------------------------------
 
