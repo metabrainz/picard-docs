@@ -67,6 +67,7 @@ RST-only Sphinx manual for MusicBrainz Picard (HTML + PDF on ReadTheDocs, gettex
 
 ## PR Guidelines
 
+- Use the standard PR template `.github/PULL_REQUEST_TEMPLATE.md`
 - Target `main` for current version changes.
 - Target `v{major}.{minor}` for prior version fixes.
 - RST lint runs on PR to main/version branches.

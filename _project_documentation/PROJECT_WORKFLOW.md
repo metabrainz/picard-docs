@@ -15,7 +15,7 @@ Following, each of these typical steps is described in greater detail.
 Source branch: various (specific to the change / pull request)<br />
 Target branch: `main` (or `v{major}.{minor}` for changes to prior versions of the documentation)
 
-Proposed changes are made to the English base language documentation source files in a branch created from the current `main` branch. A pull request is created by the content contributor to merge the changes into the target branch. If the change is to an earlier `v{major}.{minor}` version of the documentation, the working branch will be created from the associated `v{major}.{minor}` branch and the changes will be merged into the `v{major}.{minor}` branch rather than the `main` branch.
+Proposed changes are made to the English base language documentation source files in a branch created from the current `main` branch. A pull request, using the standard PR template, is created by the content contributor to merge the changes into the target branch. If the change is to an earlier `v{major}.{minor}` version of the documentation, the working branch will be created from the associated `v{major}.{minor}` branch and the changes will be merged into the `v{major}.{minor}` branch rather than the `main` branch.
 
 ## 2. Proposed change reviewed
 
