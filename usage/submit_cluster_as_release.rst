@@ -81,19 +81,25 @@ Step 4
 
 When the option is selected, Picard opens a review page in your browser showing a preview of the metadata to be seeded, followed by options to adjust it before sending it to MusicBrainz:
 
-- :guilabel:`Split multiple artists` controls whether multi-artist credits are split into separate artists.
-- :guilabel:`Artist source tag` selects which tag to read artist names from: :guilabel:`Auto` uses the plural list (``artists`` / ``albumartists``) when the singular tag holds a single credit and falls back to the singular tag otherwise; choosing the plural tags (``artists`` / ``albumartists``) reads the list directly, while choosing the singular tags (``artist`` / ``albumartist``) keeps the singular tag value as-is.
+- :guilabel:`Split multiple artists` controls whether multi-artist credits are split into separate artists. Unchecking this drops individual ``MBID`` links.
+- :guilabel:`Artist source tag` selects which tag to read artist names from:
+
+  - :guilabel:`Auto` uses the plural list (``artists`` / ``albumartists``) when the singular tag has one credit and the plural tag has more than one entry. Otherwise, it falls back to the singular tag.
+  - Plural (``artists`` / ``albumartists``) reads the plural list, falling back to the singular tag when the plural tag is empty.
+  - Singular (``artist`` / ``albumartist``) reads the singular credit tag. Multi-valued tags are still split or joined based on the other options.
+
 - :guilabel:`Join phrase mode` chooses between keeping join phrases from the artist credit or using :guilabel:`Custom join phrase` (used only when :guilabel:`Custom` is selected).
 - :guilabel:`Date tag` selects which tag to read the release date from: :guilabel:`Auto` (reads ``releasedate``, falling back to ``date``), ``releasedate`` only, or ``date`` only.
 
 Artists that will be linked by MusicBrainz ID are marked with an ``MBID`` badge linking to the artist page on MusicBrainz, which you can open to verify that the artist has been matched correctly before submitting.
 
-You can select :guilabel:`Update preview` to refresh the preview after you have made changes, or :guilabel:`Reset defaults` to reset the preview and your remembered options back to the defaults. Picard remembers your last-used options separately for releases and standalone recordings whenever you update the preview. When you are ready, select :guilabel:`Open release editor on MusicBrainz`.
+With JavaScript enabled, most option changes refresh the preview automatically. While an edit is pending (such as switching to :guilabel:`Custom`), the submit button stays disabled until the preview is updated. You can select :guilabel:`Update preview` to refresh the preview after you have made changes, or :guilabel:`Reset defaults` to reset the preview and your remembered options back to the defaults. Picard remembers your last-used options separately for releases and standalone recordings whenever you update the preview. When you are ready, select :guilabel:`Open release editor on MusicBrainz`.
 
 .. only:: not latex
 
    .. image:: images/submit_cluster_review.png
       :align: center
+      :alt: Seeding review page showing the preview and seeding options
 
    |
 
@@ -102,6 +108,7 @@ You can select :guilabel:`Update preview` to refresh the preview after you have 
    .. image:: images/submit_cluster_review.png
       :align: center
       :width: 100%
+      :alt: Seeding review page showing the preview and seeding options
 
 Step 5
 +++++++
