@@ -778,7 +778,7 @@ exclude = [
     ".vscode",
     "__pypackages__",
     "_build",
-    "_extensions",
+#    "_extensions",
     "buck-out",
     "build",
     "dist",
@@ -814,14 +814,13 @@ section-order = [
     "future",
     "standard-library",
     "third-party",
-    "known-third-party",
     "qt",
     "first-party",
     "known-first-party",
     "test",
     "local-folder",
 ]
-default-section = "local-folder"
+default-section = "third-party"
 
 # Match other isort settings
 force-sort-within-sections = true
@@ -838,8 +837,6 @@ test = ["test.*"]
 
 # Keep your existing known mappings for standard sections
 known-first-party = []
-# known-third-party = ["dateutil", "fasteners", "mutagen", "yaml"]
-known-third-party = ["babel", "restructuredtext_lint", "xlsxwriter", "jinja2"]
 
 
 [tool.ruff.format]
