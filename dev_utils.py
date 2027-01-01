@@ -906,20 +906,11 @@ def run_sphinx_test(language: str = '') -> None:
     print('\nSphinx test build.\n')
     if not (language and language in Languages.LANGUAGES):
         language = Languages.DEFAULT_LANGUAGE
-    if language == Languages.DEFAULT_LANGUAGE:
-        language_option = ''
-    else:
-        language_option = '-D language=' + language
-    junk_dir = '_junk'
-    command = (
-        f"{SPHINX_.BUILD} -b dummy -W --keep-going {SPHINX_.SOURCE_DIR} {junk_dir} {language_option}".strip().replace(
-            '  ', ' '
-        )
-    )
-    exit_code = subprocess.run(
-        command, shell=True, check=False, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT
-    ).returncode
-    remove_dir(junk_dir)
+    command = [SPHINX_.BUILD, '-b', 'dummy', '-W', '--keep-going', SPHINX_.SOURCE_DIR, '_junk']
+    if language != Languages.DEFAULT_LANGUAGE:
+        command.extend(['-D', f'language={language}'])
+    exit_code = subprocess.run(command, check=False, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
+    remove_dir('_junk')
     if exit_code:
         exit_with_code(exit_code)
     print()
@@ -953,8 +944,8 @@ def run_pylint() -> None:
     exit_code = 0
     for filename in python_files_to_check():
         print(f'pylint: {filename}', end='', flush=True)
-        command = f"{sys.executable} -m pylint {filename}"
-        result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        command = [sys.executable, '-m', 'pylint', filename]
+        result = subprocess.run(command, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = max(exit_code, result.returncode)
         text = ['[Error]']
         text.extend(result.stdout.decode('utf-8').splitlines()[:-4])
@@ -973,8 +964,8 @@ def run_flake8() -> None:
     exit_code = 0
     for filename in python_files_to_check():
         print(f'flake8: {filename}', end='', flush=True)
-        command = f'flake8 {filename}'
-        result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        command = [sys.executable, '-m', 'flake8', filename]
+        result = subprocess.run(command, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = max(exit_code, result.returncode)
         text = ['[Error]']
         text.extend(result.stdout.decode('utf-8').splitlines()[:-1])
@@ -993,8 +984,8 @@ def run_isort() -> None:
     exit_code = 0
     for filename in python_files_to_check():
         print(f'isort: {filename}', end='', flush=True)
-        command = f'isort -c {filename}'
-        result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        command = [sys.executable, '-m', 'isort', '-c', filename]
+        result = subprocess.run(command, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         print(('\n' + result.stderr.decode('utf-8').strip() + '\n') if result.returncode else '  [Okay]')
         exit_code = max(exit_code, result.returncode)
     if exit_code:
@@ -1167,17 +1158,15 @@ def remove_file(file_path: str) -> None:
 ################################################################################
 
 
-def run_command(command: str) -> None:
+def run_command(command: list[str] | tuple[str, ...]) -> None:
     """Executes a command in a subprocess.
 
     Args:
-        command (str): Command to execute, including all command line parameters.
+        command (list[str] | tuple[str, ...]): Command to execute, including all command line parameters.
     """
-    print(f'\nExecuting command: {command}\n')
+    print(f"\nExecuting command: {' '.join(command)}\n")
     try:
-        exit_code = subprocess.run(
-            command, shell=True, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT
-        ).returncode
+        exit_code = subprocess.run(command, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
     except (SubprocessError, FileNotFoundError, OSError) as ex:
         print(f"ERROR executing process: {ex}")
         exit_code = 1
@@ -1213,15 +1202,16 @@ def do_build(target: str | None = None, language: str = '', clean: bool = False)
         print(f'\nCleaning build directory: {clean_dir}')
         clean_directory(clean_dir, target)
 
-    command = (
-        (
-            f"{SPHINX_.BUILD} -M {SPHINX_.BUILD_TARGETS[target]['cmd']} "
-            f"{SPHINX_.SOURCE_DIR} {SPHINX_.BUILD_DIR} "
-            f"{SPHINX_.BUILD_TARGETS[target]['extra']} {language_option}"
-        )
-        .strip()
-        .replace('  ', ' ')
-    )
+    command = [
+        SPHINX_.BUILD,
+        '-M',
+        SPHINX_.BUILD_TARGETS[target]['cmd'],
+        SPHINX_.SOURCE_DIR,
+        SPHINX_.BUILD_DIR,
+        *SPHINX_.BUILD_TARGETS[target]['extra'].split(),
+    ]
+    if language_option:
+        command.extend(language_option.split())
     run_command(command)
 
     if target == 'pdf':
@@ -1240,10 +1230,10 @@ def build_pdf(language: str = '') -> None:
     """
     save_dir = os.getcwd()
     os.chdir(os.path.join(SPHINX_.BUILD_DIR, 'latex'))
-    build_pdf_command = f'lualatex {BASE_FILE_NAME}'
+    build_pdf_command = ['lualatex', BASE_FILE_NAME]
     print('\nBuilding PDF output - First Pass')
     run_command(build_pdf_command)
-    make_index_command = f"makeindex -s python.ist {BASE_FILE_NAME}"
+    make_index_command = ['makeindex', '-s', 'python.ist', BASE_FILE_NAME]
     print('\nBuilding PDF output - Building Index')
     run_command(make_index_command)
     print('\nBuilding PDF output - Second Pass')
@@ -1259,11 +1249,17 @@ def build_pot() -> None:
     """Build the current 'gettext' language translation files and updates the *.po files for
     the supported languages.
     """
-    command = ' '.join([SPHINX_.BUILD, '-b', 'gettext', SPHINX_.SOURCE_DIR, SPHINX_.LOCALE_DIR + '/gettext', '-c .'])
-    print(f'Extracting POT files with command: {command}\n')
-    exit_code = subprocess.run(
-        command, shell=True, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT
-    ).returncode
+    command = [
+        SPHINX_.BUILD,
+        '-b',
+        'gettext',
+        SPHINX_.SOURCE_DIR,
+        os.path.join(SPHINX_.LOCALE_DIR, 'gettext'),
+        '-c',
+        '.',
+    ]
+    print(f"Extracting POT files with command: {' '.join(command)}\n")
+    exit_code = subprocess.run(command, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
     if exit_code:
         exit_with_code(exit_code)
     remove_generated_pot_files()
@@ -1690,9 +1686,9 @@ def update_po(language: str, filegroup: str, filename: str) -> None:
             os.makedirs(po_dir)
         shutil.copyfile(pot_file, po_file)
 
-    command = f"msgmerge --update --backup=none --lang={language} {po_file} {pot_file}"
+    command = ['msgmerge', '--update', '--backup=none', f'--lang={language}', po_file, pot_file]
     try:
-        results = subprocess.run(command, shell=True, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        results = subprocess.run(command, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = results.returncode
         if results.stdout.strip():
             print(f"{results.stdout.decode('utf-8').strip()}")
@@ -1718,10 +1714,10 @@ def update_po_files_for_language(language: str) -> None:
     print(f"\n\nUpdating the {lang_title} ({language}) files.\n")
 
     # Check if `msgmerge` is available
-    command = "msgmerge --version"
+    command = ['msgmerge', '--version']
     try:
         use_msgmerge = not subprocess.run(
-            command, shell=True, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT
+            command, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT
         ).returncode
     except (SubprocessError, FileNotFoundError, OSError):
         use_msgmerge = False
@@ -1738,8 +1734,8 @@ def update_po_files_for_language(language: str) -> None:
 
     else:
         # `msgmerge` is not available so use the fallback `sphinx-intl` po file updater
-        command = ' '.join([SPHINX_.INTL, 'update', '-p', SPHINX_.GETTEXT_DIR, '-l', language])
-        exit_code = subprocess.run(command, shell=True, timeout=SPHINX_.BUILD_TIMEOUT, check=True).returncode
+        command = [SPHINX_.INTL, 'update', '-p', SPHINX_.GETTEXT_DIR, '-l', language]
+        exit_code = subprocess.run(command, timeout=SPHINX_.BUILD_TIMEOUT, check=True).returncode
         if exit_code:
             exit_with_code(exit_code)
 
@@ -1759,19 +1755,20 @@ def build_all_po_files() -> None:
 ################################################################################
 
 
-def get_stdout_from_command(command: str) -> str:
-    """Run the specified command in a shell and return the stdout response as a string.
+def get_stdout_from_command(command: str | list[str]) -> str:
+    """Run the specified command and return the stdout response as a string.
 
     Args:
-        command (str): Command to run
+        command (str | list[str]): Command to run
 
     Returns:
         str: stdout response for the command output
     """
-    print(f"Running command: {command}")
+    display = command if isinstance(command, str) else ' '.join(command)
+    print(f"Running command: {display}")
     response = subprocess.run(
         command,
-        shell=True,
+        shell=isinstance(command, str),
         check=True,
         capture_output=True,
         encoding='utf8',
@@ -1844,14 +1841,14 @@ class GitStaging:
         self.stage_rst = stage_rst
 
         try:
-            command = 'git status --porcelain'
+            command = ['git', 'status', '--porcelain']
             git_stat = get_stdout_from_command(command)
             if save_files:
                 with open(STATUS_FILE, 'w', encoding='utf-8') as f:
                     f.write(git_stat)
             git_stat = git_stat.splitlines()
 
-            command = 'git diff --ignore-cr-at-eol'
+            command = ['git', 'diff', '--ignore-cr-at-eol']
             git_diff = get_stdout_from_command(command)
             if save_files:
                 with open(DIFF_FILE, 'w', encoding='utf-8') as f:
@@ -1875,8 +1872,7 @@ class GitStaging:
                 print(f' + "{filename}" [{action}]')
                 if not dryrun:
                     if subprocess.run(
-                        f'git add "{filename}"',
-                        shell=True,
+                        ['git', 'add', filename],
                         check=False,
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
@@ -1999,8 +1995,7 @@ class GitStaging:
             if match:
                 action = line[0]
                 key = f"{action}{match.group(1)}"
-                match_length = len(match.group(0))
-                text = line[match_length:-1]
+                text = line[len(match.group(0)) : -1]
 
                 # Append to text from continuation lines.
                 while (
