@@ -1,5 +1,5 @@
 """Sphinx extension to add a Picard Tagger Script lexer."""
-# Copyright (C) 2024 Philipp Wolfer
+# Copyright (C) 2021 Philipp Wolfer
 
 from pygments.lexer import RegexLexer
 from pygments.token import (
