@@ -51,7 +51,7 @@ Options From Plugins
       :align: center
       :alt: Quick Settings Menu options page with the Plugins section expanded, showing plugin boolean options that can be selected
 
-Boolean options from an enabled plugin can also be selected in the "Quick Settings Menu" section of the :menuselection:`"Options --> Options..."` window and toggled from the :menuselection:`"Quick settings"` menu. Non-boolean plugin options are not available for selection for inclusion in the :menuselection:`"Quick settings"` menu.
+Boolean options from an enabled plugin can also be selected in the "Quick Settings Menu" section of the :menuselection:`"Options --> Options..."` window and toggled from the :menuselection:`"Quick settings"` menu. Non-boolean plugin options do not appear and therefore cannot be selected for inclusion in the :menuselection:`"Quick settings"` menu.
 
 .. only:: not latex
 
@@ -68,6 +68,6 @@ Boolean options from an enabled plugin can also be selected in the "Quick Settin
       :align: center
       :alt: Quick settings menu with the plugin option Calculate album gain/peak checked and a tooltip naming the plugin ReplayGain 2.0
 
-If a plugin option title is unique in the menu, that title is shown as-is. If the title clashes with another item, the plugin option is shown as ``Option (Plugin)``. Every plugin row has a tooltip naming the plugin.
+If a plugin option title is unique in the menu, that title is shown as-is. If the title clashes with another item, the plugin option is shown as ``Option (Plugin)``. Every plugin row has a tooltip naming the plugin. If a plugin option has no title, the menu shows the option's internal name, such as ``enable_live`` or ``enable_remix``.
 
-If the plugin is disabled or removed, those toggles are hidden from the :menuselection:`"Quick settings"` menu until the plugin is reinstalled or enabled again. The selection in the "Quick Settings Menu" section of the :menuselection:`"Options --> Options..."` window is kept, so the option is shown again when the plugin is enabled. :guilabel:`Restore Defaults` clears hidden selections.
+If the plugin is disabled or removed, those toggles are hidden from the :menuselection:`"Quick settings"` menu until the plugin is reinstalled or enabled again. The selection in the "Quick Settings Menu" section of the :menuselection:`"Options --> Options..."` window is kept, so the option is shown again when the plugin is reinstalled or enabled. :guilabel:`Restore Defaults` clears hidden selections.
