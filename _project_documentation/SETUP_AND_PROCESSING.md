@@ -23,6 +23,14 @@ These are branches containing the stable documentation for released versions of 
 - These branches will be automatically published as the branch name version (e.g. `v2.13`) on ReadTheDocs whenever changes are merged to the branch.
 - The `main` branch will typically be merged into the highest numbered stable version branch when translations are updated or when the updated point version of the software documented in the `main` branch is released. It is unusual for pull requests to target a stable branch unless some functionality of a higher major version of the software has been backported to an earlier major release (e.g. a new configuration option in the version `v3.0` release is backported to the `v2.13` version).
 
+#### Development Branches
+
+This type of branch is intended to collect documentation changes, including those related to new or changed functionality.
+
+- These branches are used in the forked repositories to collect the changes when developing a pull request.
+- These branches are not included in the original repository.
+- Development branches will typically be merged into the `main` branch of the original repository through a pull request.
+
 ### Directory Structure
 
 The directory structure for the repository is generally as follows:
