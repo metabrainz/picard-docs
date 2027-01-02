@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Python script used to provide development support functions.
-"""
+"""Python script used to provide development support functions."""
 # Copyright (C) 2020-2026 Bob Swift
 # Copyright (C) 2021 Philipp Wolfer
 #
@@ -22,6 +20,7 @@
 # pylint: disable=too-many-lines
 
 import argparse
+from collections.abc import Generator
 import glob
 import os
 import re
@@ -30,7 +29,6 @@ import subprocess
 from subprocess import SubprocessError
 import sys
 import time
-from typing import Generator
 
 from babel import (
     Locale,
@@ -70,20 +68,22 @@ CURRENT_VERSION = conf.version
 FILE_TYPES = {'.pot', '.po'}
 LOCALE_DIRS = conf.locale_dirs if 'locale_dirs' in conf.__dict__ else ['_locale']
 TRANSLATION_KEY_GROUPS = {'msgid', 'msgstr', 'location'}
-HEADER_KEYS_TO_IGNORE = '|'.join([
-    "Project-Id-Version:",
-    "Report-Msgid-Bugs-To:",
-    "POT-Creation-Date:",
-    "PO-Revision-Date:",
-    "Last-Translator:",
-    "Language-Team:",
-    "Language:",
-    "MIME-Version:",
-    "Content-Type:",
-    "Content-Transfer-Encoding:",
-    "Plural-Forms:",
-    "Generated-By:",
-])
+HEADER_KEYS_TO_IGNORE = '|'.join(
+    [
+        "Project-Id-Version:",
+        "Report-Msgid-Bugs-To:",
+        "POT-Creation-Date:",
+        "PO-Revision-Date:",
+        "Last-Translator:",
+        "Language-Team:",
+        "Language:",
+        "MIME-Version:",
+        "Content-Type:",
+        "Content-Transfer-Encoding:",
+        "Plural-Forms:",
+        "Generated-By:",
+    ]
+)
 COMMAND_TIMEOUT = 300
 
 ################################
@@ -121,54 +121,76 @@ PYTHON_FILES_TO_CHECK = [
 IGNORE_DIRECTIVES = [
     # Table of Contents
     'toctree',
-
     # Paragraph Level Markup
-    'note', 'warning', 'versionadded', 'versionchanged', 'deprecated',
-    'seealso', 'rubic', 'centered', 'hlist',
-
+    'note',
+    'warning',
+    'versionadded',
+    'versionchanged',
+    'deprecated',
+    'seealso',
+    'rubic',
+    'centered',
+    'hlist',
     # Showing Code Examples
-    'highlight', 'code-block', 'literalinclude',
-
+    'highlight',
+    'code-block',
+    'literalinclude',
     # Glossary
     'glossary',
-
     # Meta-information Markup
-    'sectionauthor', 'codeauthor',
-
+    'sectionauthor',
+    'codeauthor',
     # Index-generating Markup
     'index',
-
     # Including content based on tags
     'only',
-
     # Tables
     'tabularcolumns',
-
     # Math
     'math',
-
     # Grammar production displays
     'productionlist',
-
     # Command line parameter docs
-    'option', 'describe',
-
+    'option',
+    'describe',
     # Specialty directives
     'youtube',
 ]
 
 IGNORE_ROLES = [
     # Cross-referencing
-    'any', 'ref', 'doc', 'download', 'numref', 'envar', 'token',
-    'keyword', 'option', 'term', 'index',
-
+    'any',
+    'ref',
+    'doc',
+    'download',
+    'numref',
+    'envar',
+    'token',
+    'keyword',
+    'option',
+    'term',
+    'index',
     # Math
-    'math', 'eq',
-
+    'math',
+    'eq',
     # Semantic Markup
-    'abbr', 'command', 'dfn', 'file', 'guilabel', 'kbd', 'mailheader',
-    'makevar', 'manpage', 'menuselection', 'mimetype', 'newsgroup',
-    'program', 'regexp', 'samp', 'pep', 'rfc',
+    'abbr',
+    'command',
+    'dfn',
+    'file',
+    'guilabel',
+    'kbd',
+    'mailheader',
+    'makevar',
+    'manpage',
+    'menuselection',
+    'mimetype',
+    'newsgroup',
+    'program',
+    'regexp',
+    'samp',
+    'pep',
+    'rfc',
 ]
 
 IGNORE_LEXERS = [
@@ -247,56 +269,56 @@ Optional Arguments:
   -h, --help        Show this help message and exit
 """
 
-
 ################################################################################
 
 ################################################
 #   Custom exceptions used within the script   #
 ################################################
 
+
 class CustomError(Exception):
-    """Custom base exception for the script.
-    """
+    """Custom base exception for the script."""
+
     def __init__(self, message='Setup Script Error'):
         self.message = message
         super().__init__(self.message)
 
 
 class CreateDirectoryError(CustomError):
-    """Exception when creating a directory.
-    """
+    """Exception when creating a directory."""
+
     def __init__(self, message='Create Directory Error'):
         self.message = message
         super().__init__(self.message)
 
 
 class CleanDirectoryError(CustomError):
-    """Exception when cleaning a directory.
-    """
+    """Exception when cleaning a directory."""
+
     def __init__(self, message='Clean Directory Error'):
         self.message = message
         super().__init__(self.message)
 
 
 class RemoveDirectoryError(CustomError):
-    """Exception when removing a directory.
-    """
+    """Exception when removing a directory."""
+
     def __init__(self, message='Remove Directory Error'):
         self.message = message
         super().__init__(self.message)
 
 
 class RemoveFileError(CustomError):
-    """Exception when removing a file.
-    """
+    """Exception when removing a file."""
+
     def __init__(self, message='Remove File Error'):
         self.message = message
         super().__init__(self.message)
 
 
-class ErrorLintRST():   # pylint: disable=too-few-public-methods
-    """Special LintRST error for unhandled exceptions.
-    """
+class ErrorLintRST:  # pylint: disable=too-few-public-methods
+    """Special LintRST error for unhandled exceptions."""
+
     def __init__(self, err_type='INFO', err_line=0, err_message=''):
         self.type = err_type
         self.line = err_line
@@ -305,9 +327,10 @@ class ErrorLintRST():   # pylint: disable=too-few-public-methods
 
 ################################################################################
 
-class SPHINX_():        # pylint: disable=too-few-public-methods
-    """Sphinx constants used when building the documentation.
-    """
+
+class SPHINX_:  # pylint: disable=too-few-public-methods
+    """Sphinx constants used when building the documentation."""
+
     OPTS = ''
     BUILD = 'sphinx-build'
     INTL = 'sphinx-intl'
@@ -324,10 +347,9 @@ class SPHINX_():        # pylint: disable=too-few-public-methods
 
 ################################################################################
 
-class Languages():
-    """Languages used for the documentation project.
-    """
-    # pylint: disable=too-few-public-methods
+
+class Languages:  # pylint: disable=too-few-public-methods
+    """Languages used for the documentation project."""
 
     SPLIT_LANGUAGE = re.compile(r'^\s*([a-zA-Z]+)(_([a-zA-Z]*))*')
     DEFAULT_LANGUAGE = conf.default_language if conf.default_language else 'en'
@@ -373,18 +395,15 @@ class Languages():
 
 ################################################################################
 
+
 def parse_command_line() -> argparse.Namespace:
-    """Parse the command line arguments.
-    """
+    """Parse the command line arguments."""
     arg_parser = argparse.ArgumentParser(description=DESCRIPTION)
 
     subparsers = arg_parser.add_subparsers()
 
     # Parse command `test`
-    parser01 = subparsers.add_parser(
-        'test',
-        help='Test the files'
-    )
+    parser01 = subparsers.add_parser('test', help='Test the files')
 
     parser01.add_argument(
         'test_targets',
@@ -393,45 +412,37 @@ def parse_command_line() -> argparse.Namespace:
         type=str,
         choices=['rst', 'sphinx', 'po', 'fuzzy', 'flake8', 'pylint', 'isort', 'python'],
         help="rst = lint check the rst files; "
-             "sphinx = test build of the *.rst files; "
-             "po = rudimentary test of RST in *.po files; "
-             "fuzzy = fuzzy translations in *.po files; "
-             "flake8 = test python files with flake8; "
-             "pylint = test python files with pylint; "
-             "isort = check python files import sorting; "
-             "python = all python tests (isort, flake8 and pylint)"
+        "sphinx = test build of the *.rst files; "
+        "po = rudimentary test of RST in *.po files; "
+        "fuzzy = fuzzy translations in *.po files; "
+        "flake8 = test python files with flake8; "
+        "pylint = test python files with pylint; "
+        "isort = check python files import sorting; "
+        "python = all python tests (isort, flake8 and pylint)",
     )
 
     parser01.add_argument(
-        '-l', '--language',
+        '-l',
+        '--language',
         action='store',
         nargs='?',
         default='en',
         const='en',
         metavar='LANGUAGE',
         dest='language',
-        help="specify language for processing"
+        help="specify language for processing",
     )
 
     parser01.add_argument(
-        '-i', '--ignore-warnings',
-        action='store_true',
-        dest='test_ignore_warnings',
-        help="don't fail on RST warnings"
+        '-i', '--ignore-warnings', action='store_true', dest='test_ignore_warnings', help="don't fail on RST warnings"
     )
 
     parser01.add_argument(
-        '-v', '--verbose',
-        action='store_true',
-        dest='test_verbose',
-        help="show verbose information messages"
+        '-v', '--verbose', action='store_true', dest='test_verbose', help="show verbose information messages"
     )
 
     # Parse command `build`
-    parser02 = subparsers.add_parser(
-        'build',
-        help='Build the files'
-    )
+    parser02 = subparsers.add_parser('build', help='Build the files')
 
     parser02.add_argument(
         'build_targets',
@@ -439,30 +450,28 @@ def parse_command_line() -> argparse.Namespace:
         nargs='+',
         choices=['map', 'contributors', 'pot', 'po', 'html', 'pdf', 'all'],
         help="map = build tag map files; "
-             "contributors = acknowledgements page; "
-             "pot = build translation template files; "
-             "po = build translation files; "
-             "html = build html files; "
-             "pdf = build pdf file; "
-             "all = build all files"
+        "contributors = acknowledgements page; "
+        "pot = build translation template files; "
+        "po = build translation files; "
+        "html = build html files; "
+        "pdf = build pdf file; "
+        "all = build all files",
     )
 
     parser02.add_argument(
-        '-l', '--language',
+        '-l',
+        '--language',
         action='store',
         nargs='?',
         default='en',
         const='en',
         metavar='LANGUAGE',
         dest='language',
-        help="specify language for processing"
+        help="specify language for processing",
     )
 
     # Parse command `clean`
-    parser03 = subparsers.add_parser(
-        'clean',
-        help='Reset the build directories'
-    )
+    parser03 = subparsers.add_parser('clean', help='Reset the build directories')
 
     parser03.add_argument(
         'clean_targets',
@@ -470,73 +479,41 @@ def parse_command_line() -> argparse.Namespace:
         nargs='+',
         choices=['mo', 'build', 'html', 'pdf', 'all'],
         help="mo = remove all compiled MO files; "
-             "build, html, pdf = clean build directory; "
-             "all = clean all build targets"
+        "build, html, pdf = clean build directory; "
+        "all = clean all build targets",
     )
 
     # Parse command `stage`
-    parser04 = subparsers.add_parser(
-        'stage',
-        help='Stage files for git'
-    )
+    parser04 = subparsers.add_parser('stage', help='Stage files for git')
+
+    parser04.add_argument('-g', action='store_true', dest='git_stage', default=True, help=argparse.SUPPRESS)
+
+    parser04.add_argument('-r', '--rst', action='store_true', dest='stage_rst', help="also stage rst files")
 
     parser04.add_argument(
-        '-g',
-        action='store_true',
-        dest='git_stage',
-        default=True,
-        help=argparse.SUPPRESS
-    )
-
-    parser04.add_argument(
-        '-r', '--rst',
-        action='store_true',
-        dest='stage_rst',
-        help="also stage rst files"
-    )
-
-    parser04.add_argument(
-        '-d', '--dry-run',
-        action='store_true',
-        dest='dryrun',
-        help="don't stage the files (report only)"
+        '-d', '--dry-run', action='store_true', dest='dryrun', help="don't stage the files (report only)"
     )
 
     # Used for debugging
     parser04.add_argument(
-        '-f', '--files-save',
-        action='store_true',
-        dest='save_files',
-        help="save the git output to files"
+        '-f', '--files-save', action='store_true', dest='save_files', help="save the git output to files"
     )
 
     # Parse command `status`
-    parser05 = subparsers.add_parser(
-        'status',
-        help='Show the translation status for the specified locale'
-    )
+    parser05 = subparsers.add_parser('status', help='Show the translation status for the specified locale')
 
-    parser05.add_argument(
-        'status_locale',
-        action='store',
-        nargs='+',
-        metavar='LOCALE',
-        help="locale for processing"
-    )
+    parser05.add_argument('status_locale', action='store', nargs='+', metavar='LOCALE', help="locale for processing")
 
     # Parse command `info`
-    parser99 = subparsers.add_parser(
-        'info',
-        help='Display project information'
-    )
+    parser99 = subparsers.add_parser('info', help='Display project information')
 
     parser99.add_argument(
         'info_type',
         action='store',
         choices=['about', 'languages', 'warranty'],
         help="about = info about the script; "
-             "languages = list of supported languages; "
-             "warranty = warranty of the script"
+        "languages = list of supported languages; "
+        "warranty = warranty of the script",
     )
 
     args = arg_parser.parse_args()
@@ -544,6 +521,7 @@ def parse_command_line() -> argparse.Namespace:
 
 
 ################################################################################
+
 
 def make_plural(count: int) -> str:
     """Makes plural suffix string.
@@ -559,6 +537,7 @@ def make_plural(count: int) -> str:
 
 ################################################################################
 
+
 def exit_with_code(exit_code: int = 0) -> None:
     """Print and exit with the specified exit code.
 
@@ -570,6 +549,7 @@ def exit_with_code(exit_code: int = 0) -> None:
 
 
 ################################################################################
+
 
 def python_files_to_check() -> Generator[str, None, None]:
     """Provide expanded list of python files to check.
@@ -583,9 +563,9 @@ def python_files_to_check() -> Generator[str, None, None]:
 
 ################################################################################
 
-class LintRST():    # pylint: disable=too-many-instance-attributes
-    """Lint the restructured text (RST) files.
-    """
+
+class LintRST:  # pylint: disable=too-many-instance-attributes
+    """Lint the restructured text (RST) files."""
 
     RE_TEST_DIRECTIVE_1 = re.compile(r'^No directive entry for "([^"]+)')
     RE_TEST_DIRECTIVE_2 = re.compile(r'^.*directive type "([^"]+)".*$')
@@ -673,9 +653,11 @@ class LintRST():    # pylint: disable=too-many-instance-attributes
                 err_text += self.process_error(err)
 
         except UnicodeDecodeError:
-            err_text += self.process_error(ErrorLintRST('UNTESTED', 0, 'Unable to check because of unmapped unicode characters.'))
+            err_text += self.process_error(
+                ErrorLintRST('UNTESTED', 0, 'Unable to check because of unmapped unicode characters.')
+            )
 
-        except IOError as ex:
+        except OSError as ex:
             err_text += self.process_error(ErrorLintRST('ERROR', 0, f'Error reading file. ({ex})'))
 
         if err_text:
@@ -713,13 +695,12 @@ class LintRST():    # pylint: disable=too-many-instance-attributes
 
 ##############################################################################
 
-class POCheck():
-    """Check for restructured text errors in the translation *.po files.
-    """
+
+class POCheck:
+    """Check for restructured text errors in the translation *.po files."""
 
     def __init__(self) -> None:
-        """Provides an instance of the "POCheck" class.
-        """
+        """Provides an instance of the "POCheck" class."""
         self.warning_count = 0
         self.file_count = 0
         self.line_count = 0
@@ -778,7 +759,7 @@ class POCheck():
 
     # --------------------------------------------------------------------------
 
-    def check_line(self, line_number: int, content: str) -> None:   # pylint: disable=too-many-branches
+    def check_line(self, line_number: int, content: str) -> None:  # pylint: disable=too-many-branches
         """Check the line for restructured-text errors.
 
         Args:
@@ -793,10 +774,12 @@ class POCheck():
             if re.search(r"\.\.\s+" + item + r"\s+::", content):
                 self.write_warning(f'[L{line_number}]: Directive "{item}"')
         for item in IGNORE_ROLES:
-            if re.search(r":\s+" + item + r":", content) \
-               or re.search(r":" + item + r"\s+:", content) \
-               or re.search(r":" + item + r":\s+`", content) \
-               or re.search(r"[^\:]+" + item + r":`", content):
+            if (
+                re.search(r":\s+" + item + r":", content)
+                or re.search(r":" + item + r"\s+:", content)
+                or re.search(r":" + item + r":\s+`", content)
+                or re.search(r"[^\:]+" + item + r":`", content)
+            ):
                 self.write_warning(f'[L{line_number}]: Role "{item}"')
         links = re.findall(r"`([^`]*)`_", content)
         for item in ['doc', 'download', 'numref', 'ref']:
@@ -832,7 +815,9 @@ class POCheck():
                         break
                 else:
                     if lastchar != '`' and nextchar and re.search(r"[a-zA-Z0-9]+", nextchar):
-                        self.write_warning(f' [L{line_number},C{ccount}]: Backtick Close "{lastchar + char + nextchar}"')
+                        self.write_warning(
+                            f' [L{line_number},C{ccount}]: Backtick Close "{lastchar + char + nextchar}"'
+                        )
                         break
             lastchar = char
 
@@ -879,9 +864,7 @@ class POCheck():
             print(' ' * 79 + '\r', end='', flush=True)
         if fuzzy:
             self.warning_count = len(self.bad_files)
-            print(
-                f"Checked {self.file_count:,} file{make_plural(self.file_count)}."
-            )
+            print(f"Checked {self.file_count:,} file{make_plural(self.file_count)}.")
             if self.bad_files:
                 print("")
                 for item in self.bad_files:
@@ -905,13 +888,14 @@ class POCheck():
 
 ################################################################################
 
+
 def show_help() -> None:
-    """Print the help screen.
-    """
+    """Print the help screen."""
     print(f"\n{HELP}")
 
 
 ################################################################################
+
 
 def run_sphinx_test(language: str = '') -> None:
     """Perform a trial build using Sphinx with all warnings enabled.
@@ -922,20 +906,18 @@ def run_sphinx_test(language: str = '') -> None:
     print('\nSphinx test build.\n')
     if not (language and language in Languages.LANGUAGES):
         language = Languages.DEFAULT_LANGUAGE
-    if language == Languages.DEFAULT_LANGUAGE:
-        language_option = ''
-    else:
-        language_option = '-D language=' + language
-    junk_dir = '_junk'
-    command = f"{SPHINX_.BUILD} -b dummy -W --keep-going {SPHINX_.SOURCE_DIR} {junk_dir} {language_option}".strip().replace('  ', ' ')
-    exit_code = subprocess.run(command, shell=True, check=False, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
-    remove_dir(junk_dir)
+    command = [SPHINX_.BUILD, '-b', 'dummy', '-W', '--keep-going', SPHINX_.SOURCE_DIR, '_junk']
+    if language != Languages.DEFAULT_LANGUAGE:
+        command.extend(['-D', f'language={language}'])
+    exit_code = subprocess.run(command, check=False, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
+    remove_dir('_junk')
     if exit_code:
         exit_with_code(exit_code)
     print()
 
 
 ################################################################################
+
 
 def run_lint(root_dir: str, verbose: bool = False, fail_on_warnings: bool = True) -> None:
     """Check the RST files in the specified directory and subdirectories.
@@ -955,15 +937,15 @@ def run_lint(root_dir: str, verbose: bool = False, fail_on_warnings: bool = True
 
 ################################################################################
 
+
 def run_pylint() -> None:
-    """Check the Python code using pylint.
-    """
+    """Check the Python code using pylint."""
     print("\nChecking the python files with pylint.\n")
     exit_code = 0
     for filename in python_files_to_check():
         print(f'pylint: {filename}', end='', flush=True)
-        command = f"{sys.executable} -m pylint {filename}"
-        result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        command = [sys.executable, '-m', 'pylint', filename]
+        result = subprocess.run(command, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = max(exit_code, result.returncode)
         text = ['[Error]']
         text.extend(result.stdout.decode('utf-8').splitlines()[:-4])
@@ -975,15 +957,15 @@ def run_pylint() -> None:
 
 ################################################################################
 
+
 def run_flake8() -> None:
-    """Check the Python code using flake8.
-    """
+    """Check the Python code using flake8."""
     print("\nChecking the python files with flake8.\n")
     exit_code = 0
     for filename in python_files_to_check():
         print(f'flake8: {filename}', end='', flush=True)
-        command = f'flake8 {filename}'
-        result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        command = [sys.executable, '-m', 'flake8', filename]
+        result = subprocess.run(command, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = max(exit_code, result.returncode)
         text = ['[Error]']
         text.extend(result.stdout.decode('utf-8').splitlines()[:-1])
@@ -995,15 +977,15 @@ def run_flake8() -> None:
 
 ################################################################################
 
+
 def run_isort() -> None:
-    """Check the Python code using isort.
-    """
+    """Check the Python code using isort."""
     print("\nChecking the python files with isort.\n")
     exit_code = 0
     for filename in python_files_to_check():
         print(f'isort: {filename}', end='', flush=True)
-        command = f'isort -c {filename}'
-        result = subprocess.run(command, shell=True, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        command = [sys.executable, '-m', 'isort', '-c', filename]
+        result = subprocess.run(command, check=False, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         print(('\n' + result.stderr.decode('utf-8').strip() + '\n') if result.returncode else '  [Okay]')
         exit_code = max(exit_code, result.returncode)
     if exit_code:
@@ -1011,6 +993,7 @@ def run_isort() -> None:
 
 
 ################################################################################
+
 
 def create_directory(dir_path: str, dir_name: str) -> None:
     """If the specified directory does not exist, it will be created.  Includes multiple
@@ -1028,7 +1011,7 @@ def create_directory(dir_path: str, dir_name: str) -> None:
             # Multiple checks for success to accommodate race condition in Windows
             while counter and not os.path.exists(dir_path):
                 counter -= 1
-                time.sleep(.2)
+                time.sleep(0.2)
             if not counter:
                 raise CreateDirectoryError
         except (CustomError, OSError) as ex:
@@ -1038,6 +1021,7 @@ def create_directory(dir_path: str, dir_name: str) -> None:
 
 
 ################################################################################
+
 
 def clean_directory(dir_path: str, dir_name: str, create_dir: bool = True) -> None:
     """Removes all files and subdirectories for the specified directory.  If the specified
@@ -1064,13 +1048,13 @@ def clean_directory(dir_path: str, dir_name: str, create_dir: bool = True) -> No
                         shutil.rmtree(dir_path)
                     except (shutil.Error, PermissionError, OSError) as ex:
                         err = ex
-                        time.sleep(.2)
+                        time.sleep(0.2)
                         continue
                     # Multiple checks for success to accommodate race condition in Windows
                     counter = 50
                     while counter and os.path.exists(dir_path):
                         counter -= 1
-                        time.sleep(.2)
+                        time.sleep(0.2)
                     if not counter:
                         err = CleanDirectoryError()
                         continue
@@ -1087,6 +1071,7 @@ def clean_directory(dir_path: str, dir_name: str, create_dir: bool = True) -> No
 
 
 ################################################################################
+
 
 def remove_dir(dir_path: str) -> None:
     """Remove the specified directory.  Includes multiple checks for success to accommodate race
@@ -1108,13 +1093,13 @@ def remove_dir(dir_path: str) -> None:
                         os.rmdir(dir_path)
                     except (shutil.Error, PermissionError) as ex:
                         err = ex
-                        time.sleep(.2)
+                        time.sleep(0.2)
                         continue
                     counter = 50
                     # Multiple checks for success to accommodate race condition in Windows
                     while counter and os.path.exists(dir_path):
                         counter -= 1
-                        time.sleep(.2)
+                        time.sleep(0.2)
                     if not counter:
                         err = RemoveDirectoryError()
                         continue
@@ -1129,6 +1114,7 @@ def remove_dir(dir_path: str) -> None:
 
 
 ################################################################################
+
 
 def remove_file(file_path: str) -> None:
     """Removes the specified file.  Includes multiple checks for success to accommodate race
@@ -1149,13 +1135,13 @@ def remove_file(file_path: str) -> None:
                         os.remove(file_path)
                     except (shutil.Error, PermissionError) as ex:
                         err = ex
-                        time.sleep(.2)
+                        time.sleep(0.2)
                         continue
                     counter = 50
                     # Multiple checks for success to accommodate race condition in Windows
                     while counter and os.path.exists(file_path):
                         counter -= 1
-                        time.sleep(.2)
+                        time.sleep(0.2)
                     if not counter:
                         err = RemoveFileError()
                         continue
@@ -1171,15 +1157,16 @@ def remove_file(file_path: str) -> None:
 
 ################################################################################
 
-def run_command(command: str) -> None:
+
+def run_command(command: list[str] | tuple[str, ...]) -> None:
     """Executes a command in a subprocess.
 
     Args:
-        command (str): Command to execute, including all command line parameters.
+        command (list[str] | tuple[str, ...]): Command to execute, including all command line parameters.
     """
-    print(f'\nExecuting command: {command}\n')
+    print(f"\nExecuting command: {' '.join(command)}\n")
     try:
-        exit_code = subprocess.run(command, shell=True, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
+        exit_code = subprocess.run(command, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
     except (SubprocessError, FileNotFoundError, OSError) as ex:
         print(f"ERROR executing process: {ex}")
         exit_code = 1
@@ -1188,6 +1175,7 @@ def run_command(command: str) -> None:
 
 
 ################################################################################
+
 
 def do_build(target: str | None = None, language: str = '', clean: bool = False) -> None:
     """Perform the specified build operation.
@@ -1214,11 +1202,16 @@ def do_build(target: str | None = None, language: str = '', clean: bool = False)
         print(f'\nCleaning build directory: {clean_dir}')
         clean_directory(clean_dir, target)
 
-    command = (
-        f"{SPHINX_.BUILD} -M {SPHINX_.BUILD_TARGETS[target]['cmd']} "
-        f"{SPHINX_.SOURCE_DIR} {SPHINX_.BUILD_DIR} "
-        f"{SPHINX_.BUILD_TARGETS[target]['extra']} {language_option}"
-    ).strip().replace('  ', ' ')
+    command = [
+        SPHINX_.BUILD,
+        '-M',
+        SPHINX_.BUILD_TARGETS[target]['cmd'],
+        SPHINX_.SOURCE_DIR,
+        SPHINX_.BUILD_DIR,
+        *SPHINX_.BUILD_TARGETS[target]['extra'].split(),
+    ]
+    if language_option:
+        command.extend(language_option.split())
     run_command(command)
 
     if target == 'pdf':
@@ -1228,6 +1221,7 @@ def do_build(target: str | None = None, language: str = '', clean: bool = False)
 
 ################################################################################
 
+
 def build_pdf(language: str = '') -> None:
     """Build post processing specific to PDF files.
 
@@ -1236,10 +1230,10 @@ def build_pdf(language: str = '') -> None:
     """
     save_dir = os.getcwd()
     os.chdir(os.path.join(SPHINX_.BUILD_DIR, 'latex'))
-    build_pdf_command = f'lualatex {BASE_FILE_NAME}'
+    build_pdf_command = ['lualatex', BASE_FILE_NAME]
     print('\nBuilding PDF output - First Pass')
     run_command(build_pdf_command)
-    make_index_command = f"makeindex -s python.ist {BASE_FILE_NAME}"
+    make_index_command = ['makeindex', '-s', 'python.ist', BASE_FILE_NAME]
     print('\nBuilding PDF output - Building Index')
     run_command(make_index_command)
     print('\nBuilding PDF output - Second Pass')
@@ -1250,13 +1244,22 @@ def build_pdf(language: str = '') -> None:
 
 ################################################################################
 
+
 def build_pot() -> None:
     """Build the current 'gettext' language translation files and updates the *.po files for
     the supported languages.
     """
-    command = ' '.join([SPHINX_.BUILD, '-b', 'gettext', SPHINX_.SOURCE_DIR, SPHINX_.LOCALE_DIR + '/gettext', '-c .'])
-    print(f'Extracting POT files with command: {command}\n')
-    exit_code = subprocess.run(command, shell=True, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
+    command = [
+        SPHINX_.BUILD,
+        '-b',
+        'gettext',
+        SPHINX_.SOURCE_DIR,
+        os.path.join(SPHINX_.LOCALE_DIR, 'gettext'),
+        '-c',
+        '.',
+    ]
+    print(f"Extracting POT files with command: {' '.join(command)}\n")
+    exit_code = subprocess.run(command, check=True, capture_output=False, timeout=SPHINX_.BUILD_TIMEOUT).returncode
     if exit_code:
         exit_with_code(exit_code)
     remove_generated_pot_files()
@@ -1282,9 +1285,9 @@ def remove_generated_pot_files() -> None:
 
 ################################################################################
 
+
 class TagMapBuilder:
-    """Builds the tag mapping files.
-    """
+    """Builds the tag mapping files."""
 
     HTML_TEMPLATE = (
         '<!DOCTYPE html>\n'
@@ -1345,7 +1348,7 @@ class TagMapBuilder:
         if notes is None:
             return []
         if isinstance(notes, int):
-            return [notes,]
+            return [notes]
         if isinstance(notes, list):
             return list(sorted(notes))
         return []
@@ -1382,8 +1385,7 @@ class TagMapBuilder:
 
     @classmethod
     def build_all(cls) -> None:
-        """Build the tag mapping files.
-        """
+        """Build the tag mapping files."""
         cls.write_html()
         cls.write_spreadsheet()
         cls.write_rst()
@@ -1391,9 +1393,8 @@ class TagMapBuilder:
     # --------------------------------------------------------------------------
 
     @classmethod
-    def write_spreadsheet(cls) -> None:    # pylint: disable=too-many-locals
-        """Output the tag mapping information in the form of an Excel spreadsheet (*.xlsx) file.
-        """
+    def write_spreadsheet(cls) -> None:  # pylint: disable=too-many-locals
+        """Output the tag mapping information in the form of an Excel spreadsheet (*.xlsx) file."""
         filename = os.path.join(conf.static_path, TAG_MAP_NAME + '.xlsx')
         print(f'Writing mapping spreadsheet file: {filename}')
 
@@ -1402,8 +1403,12 @@ class TagMapBuilder:
 
         # Define formatting settings
         title_format = workbook.add_format({'bold': True, 'font_size': 30})
-        tag_header_format = workbook.add_format({'bold': True, 'align': 'left', 'bg_color': '#e6e6e6', 'top': 6, 'bottom': 6, 'right': 1})
-        tag_name_format = workbook.add_format({'bold': True, 'align': 'left', 'valign': 'top', 'bg_color': '#e6e6e6', 'bottom': 1})
+        tag_header_format = workbook.add_format(
+            {'bold': True, 'align': 'left', 'bg_color': '#e6e6e6', 'top': 6, 'bottom': 6, 'right': 1}
+        )
+        tag_name_format = workbook.add_format(
+            {'bold': True, 'align': 'left', 'valign': 'top', 'bg_color': '#e6e6e6', 'bottom': 1}
+        )
         tag_info_format = workbook.add_format({'align': 'left', 'valign': 'top', 'text_wrap': True})
         notes_title_format = workbook.add_format({'bold': True, 'align': 'left', 'font_size': 18})
         # notes_number_format = workbook.add_format({'align': 'right', 'valign': 'top'})
@@ -1415,14 +1420,14 @@ class TagMapBuilder:
         row = 2
 
         # Write the table headers
-        for col, (name, val, pts, px) in enumerate(TAG_COLUMNS):    # pylint: disable=unused-variable
+        for col, (_name, val, pts, _px) in enumerate(TAG_COLUMNS):
             worksheet.write(row, col, val, tag_header_format)
             worksheet.set_column(col, col, pts)
 
         # Write the tag values
-        for tag in sorted(TAG_MAP, key=lambda x: x.tag_name.lower()):   # pylint: disable=too-many-nested-blocks
+        for tag in sorted(TAG_MAP, key=lambda x: x.tag_name.lower()):  # pylint: disable=too-many-nested-blocks
             row += 1
-            for col, (name, val, pts, _px) in enumerate(TAG_COLUMNS):
+            for col, (name, _val, _pts, _px) in enumerate(TAG_COLUMNS):
                 if col:
                     tag_maps = getattr(tag, name, None)
                     if tag_maps is None:
@@ -1430,7 +1435,9 @@ class TagMapBuilder:
                     else:
                         lines = []
                         if isinstance(tag_maps, TagMapInfo):
-                            tag_maps = [tag_maps,]
+                            tag_maps = [
+                                tag_maps,
+                            ]
                         for tag_map in tag_maps:
                             _id = tag_map.id.strip() or 'unknown'
                             _desc = re.sub(RE_FIND_URL, r'\1', tag_map.desc.replace('``', '')).strip()
@@ -1463,27 +1470,26 @@ class TagMapBuilder:
     # --------------------------------------------------------------------------
 
     @classmethod
-    def write_html(cls) -> None:   # pylint: disable=too-many-locals, too-many-branches
-        """Output the tag mapping information in the form of a stand-alone HTML file.
-        """
+    def write_html(cls) -> None:  # pylint: disable=too-many-locals, too-many-branches
+        """Output the tag mapping information in the form of a stand-alone HTML file."""
         filename = os.path.join(conf.static_path, TAG_MAP_NAME + '.html')
         print(f'\nWriting HTML mapping file: {filename}')
 
         width = 0
-        for (name, val, pts, px) in TAG_COLUMNS:    # pylint: disable=unused-variable
+        for _name, _val, _pts, px in TAG_COLUMNS:
             width += px + 15
         html = f'<table width="{width}">\n<tr>\n'
 
         # Write the table headers
-        for (name, val, pts, px) in TAG_COLUMNS:
+        for _name, val, _pts, px in TAG_COLUMNS:
             text = val.replace('\n', '<br />')
             html += f'  <th style="width: {px}px">{text}</th>\n'
         html += '</tr>\n'
 
         # Write the tag values
-        for tag in sorted(TAG_MAP, key=lambda x: x.tag_name.lower()):   # pylint: disable=too-many-nested-blocks
+        for tag in sorted(TAG_MAP, key=lambda x: x.tag_name.lower()):  # pylint: disable=too-many-nested-blocks
             html += '<tr>\n'
-            for col, (name, val, pts, px) in enumerate(TAG_COLUMNS):
+            for col, (name, _val, _pts, _px) in enumerate(TAG_COLUMNS):
                 if col < 1:
                     text = getattr(tag, name, '').strip() or 'unknown'
                     link = tag.link.strip()
@@ -1498,7 +1504,9 @@ class TagMapBuilder:
                     else:
                         lines = []
                         if isinstance(tag_maps, TagMapInfo):
-                            tag_maps = [tag_maps,]
+                            tag_maps = [
+                                tag_maps,
+                            ]
                         for tag_map in tag_maps:
                             _id = tag_map.id
                             _desc = re.sub(RE_FIND_CODE, r'<code>\1</code>', tag_map.desc)
@@ -1533,9 +1541,8 @@ class TagMapBuilder:
     # --------------------------------------------------------------------------
 
     @classmethod
-    def write_rst(cls) -> None:    # pylint: disable=too-many-locals
-        """Output the tag mapping information in the form of a restructured text (*.rst) file.
-        """
+    def write_rst(cls) -> None:  # pylint: disable=too-many-locals
+        """Output the tag mapping information in the form of a restructured text (*.rst) file."""
         filename = os.path.join(SPHINX_.SOURCE_DIR, 'appendices', 'tag_mapping.rst')
         print(f'Writing RST mapping file: {filename}')
 
@@ -1558,7 +1565,7 @@ class TagMapBuilder:
         )
 
         # Write the tag values
-        for tag in sorted(TAG_MAP, key=lambda x: x.tag_name.lower()):   # pylint: disable=too-many-nested-blocks
+        for tag in sorted(TAG_MAP, key=lambda x: x.tag_name.lower()):  # pylint: disable=too-many-nested-blocks
             link = tag.link.strip()
             temp = tag.tag_name.replace('\n', ' ').strip()
             temp = f"`{temp} <{link}>`_" if link else temp
@@ -1574,7 +1581,9 @@ class TagMapBuilder:
                     else:
                         lines = []
                         if isinstance(tag_maps, TagMapInfo):
-                            tag_maps = [tag_maps,]
+                            tag_maps = [
+                                tag_maps,
+                            ]
                         for tag_map in tag_maps:
                             _id = tag_map.id
                             _desc = tag_map.desc.strip()
@@ -1606,9 +1615,9 @@ class TagMapBuilder:
 
 ################################################################################
 
+
 def clean_mo() -> None:
-    """Delete all compiled translation files (*.mo) from the gettext directory and subdirectories.
-    """
+    """Delete all compiled translation files (*.mo) from the gettext directory and subdirectories."""
     print('Deleting compiled translation *.mo files.')
     count = 0
     # get a recursive list of file paths including sub directories that matches pattern
@@ -1627,6 +1636,7 @@ def clean_mo() -> None:
 
 
 ################################################################################
+
 
 def check_language(language: str, supported_only: bool = False) -> bool:
     """Checks that the specified language is a valid language code.
@@ -1647,15 +1657,16 @@ def check_language(language: str, supported_only: bool = False) -> bool:
 
 ################################################################################
 
+
 def list_languages() -> None:
-    """List the supported language options.
-    """
+    """List the supported language options."""
     for lang_id in sorted(Languages.LANGUAGES):
         print(f'   {lang_id} - {Languages.name(lang_id)}')
     print("or 'all' to process all supported languages.\n")
 
 
 ################################################################################
+
 
 def update_po(language: str, filegroup: str, filename: str) -> None:
     """Updates the specified po file.
@@ -1675,9 +1686,9 @@ def update_po(language: str, filegroup: str, filename: str) -> None:
             os.makedirs(po_dir)
         shutil.copyfile(pot_file, po_file)
 
-    command = f"msgmerge --update --backup=none --lang={language} {po_file} {pot_file}"
+    command = ['msgmerge', '--update', '--backup=none', f'--lang={language}', po_file, pot_file]
     try:
-        results = subprocess.run(command, shell=True, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
+        results = subprocess.run(command, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT)
         exit_code = results.returncode
         if results.stdout.strip():
             print(f"{results.stdout.decode('utf-8').strip()}")
@@ -1692,6 +1703,7 @@ def update_po(language: str, filegroup: str, filename: str) -> None:
 
 ################################################################################
 
+
 def update_po_files_for_language(language: str) -> None:
     """Update the po files for the specified language.
 
@@ -1702,9 +1714,11 @@ def update_po_files_for_language(language: str) -> None:
     print(f"\n\nUpdating the {lang_title} ({language}) files.\n")
 
     # Check if `msgmerge` is available
-    command = "msgmerge --version"
+    command = ['msgmerge', '--version']
     try:
-        use_msgmerge = not subprocess.run(command, shell=True, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT).returncode
+        use_msgmerge = not subprocess.run(
+            command, check=True, capture_output=True, timeout=SPHINX_.BUILD_TIMEOUT
+        ).returncode
     except (SubprocessError, FileNotFoundError, OSError):
         use_msgmerge = False
 
@@ -1720,17 +1734,17 @@ def update_po_files_for_language(language: str) -> None:
 
     else:
         # `msgmerge` is not available so use the fallback `sphinx-intl` po file updater
-        command = ' '.join([SPHINX_.INTL, 'update', '-p', SPHINX_.GETTEXT_DIR, '-l', language])
-        exit_code = subprocess.run(command, shell=True, timeout=SPHINX_.BUILD_TIMEOUT, check=True).returncode
+        command = [SPHINX_.INTL, 'update', '-p', SPHINX_.GETTEXT_DIR, '-l', language]
+        exit_code = subprocess.run(command, timeout=SPHINX_.BUILD_TIMEOUT, check=True).returncode
         if exit_code:
             exit_with_code(exit_code)
 
 
 ################################################################################
 
+
 def build_all_po_files() -> None:
-    """Helper function to build all language po files.
-    """
+    """Helper function to build all language po files."""
     print('\nUpdating PO files for other languages.')
     for language in sorted(Languages.LANGUAGES):
         if language == Languages.DEFAULT_LANGUAGE:
@@ -1740,19 +1754,21 @@ def build_all_po_files() -> None:
 
 ################################################################################
 
-def get_stdout_from_command(command: str) -> str:
-    """Run the specified command in a shell and return the stdout response as a string.
+
+def get_stdout_from_command(command: str | list[str]) -> str:
+    """Run the specified command and return the stdout response as a string.
 
     Args:
-        command (str): Command to run
+        command (str | list[str]): Command to run
 
     Returns:
         str: stdout response for the command output
     """
-    print(f"Running command: {command}")
+    display = command if isinstance(command, str) else ' '.join(command)
+    print(f"Running command: {display}")
     response = subprocess.run(
         command,
-        shell=True,
+        shell=isinstance(command, str),
         check=True,
         capture_output=True,
         encoding='utf8',
@@ -1762,6 +1778,7 @@ def get_stdout_from_command(command: str) -> str:
 
 
 ################################################################################
+
 
 def is_in_locale_dir(fullpath: str) -> bool:
     """Checks if the specified filepath is in a locale directory.
@@ -1780,9 +1797,10 @@ def is_in_locale_dir(fullpath: str) -> bool:
 
 ################################################################################
 
+
 class GitStaging:
-    """Class to provide git file staging functions.
-    """
+    """Class to provide git file staging functions."""
+
     # pylint: disable=too-few-public-methods
 
     RE_GIT_STAT_LINE = re.compile(r"\s*(\S+)\s+(.*)$")
@@ -1798,8 +1816,7 @@ class GitStaging:
     RE_IGNORE_HEADER_LINES_2 = re.compile(r'[+-]"(' + HEADER_KEYS_TO_IGNORE + r')', re.IGNORECASE)
 
     def __init__(self):
-        """Initialize the GitStaging class.
-        """
+        """Initialize the GitStaging class."""
         self.stage_rst = False
         self.files_to_stage: dict[str, str] = {}
         self.files_to_ignore: set[str] = set()
@@ -1824,14 +1841,14 @@ class GitStaging:
         self.stage_rst = stage_rst
 
         try:
-            command = 'git status --porcelain'
+            command = ['git', 'status', '--porcelain']
             git_stat = get_stdout_from_command(command)
             if save_files:
                 with open(STATUS_FILE, 'w', encoding='utf-8') as f:
                     f.write(git_stat)
             git_stat = git_stat.splitlines()
 
-            command = 'git diff --ignore-cr-at-eol'
+            command = ['git', 'diff', '--ignore-cr-at-eol']
             git_diff = get_stdout_from_command(command)
             if save_files:
                 with open(DIFF_FILE, 'w', encoding='utf-8') as f:
@@ -1855,13 +1872,12 @@ class GitStaging:
                 print(f' + "{filename}" [{action}]')
                 if not dryrun:
                     if subprocess.run(
-                            f'git add "{filename}"',
-                            shell=True,
-                            check=False,
-                            stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL,
-                            timeout=COMMAND_TIMEOUT
-                            ).returncode:
+                        ['git', 'add', filename],
+                        check=False,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        timeout=COMMAND_TIMEOUT,
+                    ).returncode:
                         print(f"\nThere was a problem adding {filename} to the commit.\n")
                         return False
             if dryrun:
@@ -1891,8 +1907,12 @@ class GitStaging:
             ext = os.path.splitext(filename)[1]
             if '_video_thumbnail' in fullfilename:
                 self.files_to_ignore.add(fullfilename)
-            elif status == "??" and fullfilename not in self.files_to_ignore and \
-                    is_in_locale_dir(fullfilename) and fullfilename.endswith('/'):
+            elif (
+                status == "??"
+                and fullfilename not in self.files_to_ignore
+                and is_in_locale_dir(fullfilename)
+                and fullfilename.endswith('/')
+            ):
                 self.files_to_stage[fullfilename] = 'Added'
             elif ext not in stage_types:
                 self.files_to_ignore.add(fullfilename)
@@ -1900,8 +1920,7 @@ class GitStaging:
                 self.files_to_stage[fullfilename] = 'Deleted'
             elif status == "??" and fullfilename not in self.files_to_ignore:
                 self.files_to_stage[fullfilename] = 'Added'
-            elif status == "M" and fullfilename not in self.files_to_ignore and \
-                    self.stage_rst and ext == '.rst':
+            elif status == "M" and fullfilename not in self.files_to_ignore and self.stage_rst and ext == '.rst':
                 self.files_to_stage[fullfilename] = 'Modified'
 
     # --------------------------------------------------------------------------
@@ -1976,10 +1995,14 @@ class GitStaging:
             if match:
                 action = line[0]
                 key = f"{action}{match.group(1)}"
-                text = line[len(match.group(0)):-1]
+                text = line[len(match.group(0)) : -1]
 
                 # Append to text from continuation lines.
-                while line_num < line_count and str(git_diff[line_num]).strip() and str(git_diff[line_num]).startswith(f'{action}"'):
+                while (
+                    line_num < line_count
+                    and str(git_diff[line_num]).strip()
+                    and str(git_diff[line_num]).startswith(f'{action}"')
+                ):
                     text += str(git_diff[line_num]).strip()[2:-1]
                     line_num += 1
 
@@ -1993,10 +2016,15 @@ class GitStaging:
             if match:
                 minus = plus = ''
                 action = line[0]
-                text = line[len(match.group(0)):-1]
+                match_length = len(match.group(0))
+                text = line[match_length:-1]
 
                 # Append to text from continuation lines.
-                while line_num < line_count and str(git_diff[line_num]).strip() and str(git_diff[line_num]).startswith(f'{action}"'):
+                while (
+                    line_num < line_count
+                    and str(git_diff[line_num]).strip()
+                    and str(git_diff[line_num]).startswith(f'{action}"')
+                ):
                     text += str(git_diff[line_num]).strip()[2:-1]
                     line_num += 1
 
@@ -2004,7 +2032,11 @@ class GitStaging:
                     minus = text
                     text = ''
                     action = '+'
-                    while line_num < line_count and str(git_diff[line_num]).strip() and str(git_diff[line_num]).startswith(f'{action}"'):
+                    while (
+                        line_num < line_count
+                        and str(git_diff[line_num]).strip()
+                        and str(git_diff[line_num]).startswith(f'{action}"')
+                    ):
                         text += str(git_diff[line_num]).strip()[2:-1]
                         line_num += 1
                     plus = text
@@ -2056,8 +2088,7 @@ class GitStaging:
     # --------------------------------------------------------------------------
 
     def _reset_tx_strings(self) -> None:
-        """Reset the translation strings dictionary.
-        """
+        """Reset the translation strings dictionary."""
         for key in self.tx_strings:
             self.tx_strings[key] = set()
 
@@ -2072,7 +2103,6 @@ class GitStaging:
             fullfilename (str): Full path and name of the file.
         """
         if filename and fullfilename not in self.files_to_stage and fullfilename not in self.files_to_ignore:
-
             if self._check_tx_strings_differences():
                 self.files_to_stage[fullfilename] = 'Modified'
             else:
@@ -2084,20 +2114,20 @@ class GitStaging:
 
 ##############################################################################
 
-class LanguageStatus:   # pylint: disable=too-few-public-methods
-    """Class to determine the status of a language translation.
-    """
+
+class LanguageStatus:  # pylint: disable=too-few-public-methods
+    """Class to determine the status of a language translation."""
 
     class InvalidLocaleError(Exception):
-        """Exception raised when an invalid locale code is provided.
-        """
+        """Exception raised when an invalid locale code is provided."""
+
         def __init__(self, message='Invalid Locale Error'):
             self.message = message
             super().__init__(self.message)
 
     class MissingLocaleError(Exception):
-        """Exception raised when a locale code files are missing.
-        """
+        """Exception raised when a locale code files are missing."""
+
         def __init__(self, message='Missing Locale Error'):
             self.message = message
             super().__init__(self.message)
@@ -2237,6 +2267,7 @@ class LanguageStatus:   # pylint: disable=too-few-public-methods
 
 ################################################################################
 
+
 def main_process_status(args: argparse.Namespace) -> None:
     """Process the status action.
 
@@ -2268,7 +2299,7 @@ def main_process_status(args: argparse.Namespace) -> None:
 
         try:
             count, total, translated = processor.get_status()
-        except Exception as ex:     # pylint: disable=broad-exception-caught
+        except Exception as ex:  # pylint: disable=broad-exception-caught
             print(f"Error occurred while processing locale '{process_locale}': {ex}\n")
             error_code += 1
             continue
@@ -2299,6 +2330,7 @@ def main_process_status(args: argparse.Namespace) -> None:
 
 ################################################################################
 
+
 def main_process_git_stage(args: argparse.Namespace) -> None:
     """Process the git stage action.
 
@@ -2307,14 +2339,19 @@ def main_process_git_stage(args: argparse.Namespace) -> None:
     """
     save_files = args.save_files if 'save_files' in vars(args) else False
     processor = GitStaging()
-    exit_with_code(0 if processor.stage_files_for_git(
-        save_files=save_files,
-        stage_rst=args.stage_rst,
-        dryrun=args.dryrun,
-    ) else 1)
+    exit_with_code(
+        0
+        if processor.stage_files_for_git(
+            save_files=save_files,
+            stage_rst=args.stage_rst,
+            dryrun=args.dryrun,
+        )
+        else 1
+    )
 
 
 ################################################################################
+
 
 def main_process_info_type(args: argparse.Namespace) -> None:
     """Process the info type action.
@@ -2341,6 +2378,7 @@ def main_process_info_type(args: argparse.Namespace) -> None:
 
 
 ################################################################################
+
 
 def main_process_build_targets(process_languages: list[str], args: argparse.Namespace) -> None:
     """Process the build targets action.
@@ -2385,6 +2423,7 @@ def main_process_build_targets(process_languages: list[str], args: argparse.Name
 
 ################################################################################
 
+
 def main_process_clean_targets(args: argparse.Namespace) -> None:
     """Process the clean targets action.
 
@@ -2392,7 +2431,6 @@ def main_process_clean_targets(args: argparse.Namespace) -> None:
         args (argparse.Namespace): Command line arguments from argparse
     """
     for target in args.clean_targets:
-
         if target in {'build', 'html', 'pdf'}:
             clean_directory(SPHINX_.BUILD_DIR, 'build')
 
@@ -2411,6 +2449,7 @@ def main_process_clean_targets(args: argparse.Namespace) -> None:
 
 
 ################################################################################
+
 
 def main_process_test_targets(process_languages: list[str], args: argparse.Namespace) -> None:
     """Process the test targets action.
@@ -2481,6 +2520,7 @@ def main_process_test_targets(process_languages: list[str], args: argparse.Names
 
 ################################################################################
 
+
 def get_process_languages(args) -> list[str]:
     """Get the list of languages to process.
 
@@ -2491,7 +2531,6 @@ def get_process_languages(args) -> list[str]:
         list[str]: List of languages to process
     """
     if 'language' in vars(args):
-
         if args.language == 'all':
             return sorted(Languages.LANGUAGES)
 
@@ -2510,10 +2549,10 @@ def get_process_languages(args) -> list[str]:
 
 ################################################################################
 
-RE_NAME_1 = re.compile(r'\(.*\)')       # Text enclosed within ()
-RE_NAME_2 = re.compile(r'\[.*\]')       # Text enclosed within []
+RE_NAME_1 = re.compile(r'\(.*\)')  # Text enclosed within ()
+RE_NAME_2 = re.compile(r'\[.*\]')  # Text enclosed within []
 RE_NAME_3 = re.compile(r'\s[js]r\.?$')  # Jr. and Sr. (periods optional)
-RE_NAME_4 = re.compile(r'\si*v?i*$')    # Generation (ex. II, IV, V or VI)
+RE_NAME_4 = re.compile(r'\si*v?i*$')  # Generation (ex. II, IV, V or VI)
 
 
 def _make_sort_name(name_to_process: str) -> str:
@@ -2559,6 +2598,7 @@ def _make_sort_name(name_to_process: str) -> str:
 
 ################################################################################
 
+
 def _build_contributors_table(names: list[str]) -> str:
     """Build the three-column RST list-table for the contributors list.
 
@@ -2587,9 +2627,9 @@ def _build_contributors_table(names: list[str]) -> str:
 
 ################################################################################
 
+
 def build_acknowledgements_file() -> None:
-    """Generate the acknowledgements page from the template and contributors list.
-    """
+    """Generate the acknowledgements page from the template and contributors list."""
     ack_root = os.path.join('about_picard', 'acknowledgements')
     ack_template = ack_root + '_template.txt'
     ack_rst = ack_root + '.rst'
@@ -2617,9 +2657,9 @@ def build_acknowledgements_file() -> None:
 
 ################################################################################
 
+
 def main() -> None:
-    """Main part of script to execute.
-    """
+    """Main part of script to execute."""
 
     args = parse_command_line()
 

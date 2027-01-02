@@ -124,9 +124,11 @@ TAG_NOTES = {
 #   Data class definitions for the tag mapping information   #
 ##############################################################
 
+
 @dataclass
 class TagMapInfo:
     """Information specific to a mapped tag."""
+
     id: str
     """Tag identifier"""
     desc: str = ''
@@ -136,8 +138,9 @@ class TagMapInfo:
 
 
 @dataclass
-class TagMap:   # pylint: disable=too-many-instance-attributes
+class TagMap:  # pylint: disable=too-many-instance-attributes
     """Tag mapping information to other formats."""
+
     tag_name: str
     """Name of the tag"""
     picard: TagMapInfo
