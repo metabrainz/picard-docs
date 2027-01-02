@@ -3,6 +3,11 @@
 The following sections are intended to provide some guidance when preparing or modifying the Picard Documentation source files.
 
 
+## Language
+
+The base language for the documentation is US English.
+
+
 ## File Type
 
 The documentation preparation and generation is handled by [Sphinx](https://www.sphinx-doc.org). Although Sphinx can process both [RestructuredText](https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html) (\*.rst) and Markdown (\*.md) input files, the decision was made to use RestructuredText files for this project. The primary reason for this decision was the superior handling of links and bookmarks provided by RestructuredText.
@@ -85,6 +90,8 @@ Write in a clear and direct tone, without being terse. Try to be friendly, but n
 
 Try to use short paragraphs as much as possible so that the documentation is easier to read. Ideally, each paragraph should no be more than three to five lines in length.
 
+Try to avoid long run-on sentences. Typically sentences should not exceed 20 to 30 words in length. Shorter sentences are generally easier to read and comprehend.
+
 When using acronyms, be sure to define each one on the first use in each document file.
 
 Try to avoid using vague quantifiers like "many", "some" or "several". Be specific if possible.
@@ -97,10 +104,14 @@ Since your audience is mixed, state prerequisites at the top of technical sectio
 
 Link to background material rather than explaining foundational concepts inline.
 
+The intended audience is the users. They are reading the documentation to improve their understanding of how to use the software. It is important that they are aware of how their decisions regarding option settings and workflows will impact Picard's performance and the results produced. This will help them make better informed decisions. Explaining why something is done a certain way is at least as important as explaining how it's done.
+
+Detailed descriptions of back-end processing should be avoided unless they are necessary to explain the reason an output may be different than expected.
+
 
 ## General Style Considerations
 
-Note that the original language for the documentation is English (typically US English). Some items such as case selection and spacing may differ for translations into other languages and locales. Please check the spelling and grammar before submitting your changes.
+Note that the original language for the documentation is US English. Some items such as case selection and spacing may differ for translations into other languages and locales. Please check the spelling and grammar before submitting your changes.
 
 The following items indicate the preferred style elements for the base language documentation.
 
